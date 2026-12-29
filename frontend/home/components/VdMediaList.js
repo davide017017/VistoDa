@@ -145,40 +145,31 @@ class VdMediaList extends HTMLElement {
     const yearWrap = row.querySelector(".vd-year-wrap");
     if (!yearWrap) return;
 
-    if (!dbYear || dbYear === tmdbYear) {
-      // Se DB è vuoto ma TMDB ha l'anno → aggiorna automaticamente
-      if (!dbYear && tmdbYear) {
-        updateMedia(row.dataset.id, { year: tmdbYear })
-          .then(() => {
-            row.dataset.year = tmdbYear;
-            // Aggiorna anche la span statica dell'anno accanto al tipo
-            const staticYear = row.querySelector(".vd-static-year");
-            if (staticYear) staticYear.textContent = tmdbYear;
-          })
-          .catch((err) => console.error("Auto-update anno fallito:", err));
-      }
+    if (dbYear === tmdbYear) {
       yearWrap.innerHTML = "";
       return;
     }
 
-    this.dispatchEvent(
-      new CustomEvent("year-mismatch-found", {
-        detail: { id: row.dataset.id },
-        bubbles: true,
-      }),
-    );
+    if (dbYear) {
+      this.dispatchEvent(
+        new CustomEvent("year-mismatch-found", {
+          detail: { id: row.dataset.id },
+          bubbles: true,
+        }),
+      );
+    }
 
     const mediaId = row.dataset.id;
     yearWrap.innerHTML = `
       <span style="color:#333;">|</span>
       <span style="display:inline-flex; align-items:center; gap:0.3rem;">
-        <span style="color:#444; text-decoration:line-through; font-size:0.7rem;">${dbYear}</span>
+        ${dbYear ? `<span style="color:#444; text-decoration:line-through; font-size:0.7rem;">${dbYear}</span>` : ""}
         <span style="color:#e8c87a; font-size:0.75rem;">${tmdbYear}</span>
         <button
           class="vd-year-update-btn"
           data-id="${mediaId}"
           data-year="${tmdbYear}"
-          title="Aggiorna anno a ${tmdbYear}"
+          title="Salva anno ${tmdbYear}"
           style="
             display:inline-flex; align-items:center; justify-content:center;
             background:transparent; border:1px solid #8c7a5b;
@@ -207,13 +198,16 @@ class VdMediaList extends HTMLElement {
         try {
           await updateMedia(mediaId, { year: tmdbYear });
           row.dataset.year = tmdbYear;
-          yearWrap.innerHTML = `<span style="color:#333;">|</span><span>${tmdbYear}</span>`;
-          const cacheKey = `${row.dataset.title}::${row.dataset.type}`;
-          if (posterCache.has(cacheKey))
-            posterCache.get(cacheKey).year = tmdbYear;
+          const staticYear = row.querySelector(".vd-static-year");
+          if (staticYear) {
+            staticYear.textContent = tmdbYear;
+            yearWrap.innerHTML = "";
+          } else {
+            yearWrap.innerHTML = `<span style="color:#333;">|</span><span>${tmdbYear}</span>`;
+          }
           this.dispatchEvent(
             new CustomEvent("year-mismatch-resolved", {
-              detail: { id: mediaId },
+              detail: { id: mediaId, year: tmdbYear },
               bubbles: true,
             }),
           );

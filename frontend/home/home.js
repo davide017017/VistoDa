@@ -118,6 +118,8 @@ async function init() {
 
   document.addEventListener("year-mismatch-resolved", (e) => {
     mismatchIds.delete(String(e.detail.id));
+    const item = allMedia.find((m) => String(m.id) === String(e.detail.id));
+    if (item) item.year = e.detail.year;
     if (currentFilters.sort === "year_mismatch") applyFilters();
   });
 
