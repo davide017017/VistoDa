@@ -217,15 +217,6 @@ class VdNickNameModal extends HTMLElement {
     if (editBtn) {
       editBtn.addEventListener("click", () => this._enterEditMode());
     }
-
-    this.querySelector("#vnm-delete-btn")?.addEventListener("click", () => {
-      this.dispatchEvent(
-        new CustomEvent("delete-account", {
-          bubbles: true,
-          detail: { user: this._user },
-        }),
-      );
-    });
   }
 
   // ── Entra in modalità modifica ──────────────────────────────────
@@ -317,7 +308,7 @@ class VdNickNameModal extends HTMLElement {
   }
 
   // ── API pubblica: apertura modale ───────────────────────────────
-  open(user, stats) {
+  open(user) {
     this._user = user;
 
     if (this.querySelector("#vnm-edit-input")) {
@@ -331,9 +322,6 @@ class VdNickNameModal extends HTMLElement {
     nickEl.textContent = user?.nickname ?? "";
     badgeEl.style.display = user?.is_demo ? "inline-block" : "none";
     if (editBtn) editBtn.style.display = user?.is_demo ? "none" : "";
-
-    const statsBox = this.querySelector("#vnm-stats");
-    if (statsBox && stats) statsBox.update(stats);
 
     this._modal.show();
   }
@@ -350,10 +338,6 @@ class VdNickNameModal extends HTMLElement {
       confirmBtn.disabled = false;
       confirmBtn.innerHTML = '<i class="bi bi-check2"></i>';
     }
-  }
-
-  close() {
-    this._modal.hide();
   }
 }
 

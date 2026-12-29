@@ -76,7 +76,6 @@ export async function fetchTmdbInfo({ title, type }) {
       year,
       rating,
       posterUrl,
-      tmdbId: result.id,
     };
   } catch {
     return null;

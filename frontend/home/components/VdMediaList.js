@@ -9,21 +9,6 @@ class VdMediaList extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="list-group" id="mediaContainer"></div>
-
-      <!-- Modal placeholder -->
-      <div class="modal fade" id="editModal" tabindex="-1">
-        <div class="modal-dialog">
-          <div class="modal-content" style="background:#1a1a1a; color:#eaeaea;">
-            <div class="modal-header border-0">
-              <h5 class="modal-title">Edit Media (Placeholder)</h5>
-              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-              Qui andrà la modale di modifica.
-            </div>
-          </div>
-        </div>
-      </div>
     `;
 
     this._posterObserver = new IntersectionObserver(
@@ -251,7 +236,7 @@ class VdMediaList extends HTMLElement {
     return parts[0];
   }
 
-  render(items, currentUser, sort = "default", tmdbRatings = new Map()) {
+  render(items, sort = "default", tmdbRatings = new Map()) {
     // ── SORT ──────────────────────────────────────────────
     const sorted = [...items];
 
@@ -437,10 +422,10 @@ class VdMediaList extends HTMLElement {
       this._posterObserver.observe(img);
     });
 
-    this.attachEvents(currentUser);
+    this.attachEvents();
   }
 
-  attachEvents(currentUser) {
+  attachEvents() {
     const container = this.querySelector("#mediaContainer");
 
     container.querySelectorAll(".list-group-item").forEach((row) => {

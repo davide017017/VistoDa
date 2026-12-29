@@ -157,10 +157,6 @@ class BoxStatistiche extends HTMLElement {
     };
     this.render(stats);
   }
-
-  update(stats) {
-    this.render(stats);
-  }
 }
 
 customElements.define("box-statistiche", BoxStatistiche);

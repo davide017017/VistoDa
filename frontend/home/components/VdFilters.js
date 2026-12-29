@@ -3,12 +3,9 @@ class VdFilters extends HTMLElement {
   static PILL = {
     height: "18px",
     heightLarge: "26px", // pill tipo/stato più grandi
-    paddingX: "0.3rem",
     paddingSort: "0 0.4rem",
     widthDefault: "34px",
-    fontSize: "0.6rem",
     fontSizeLarge: "0.72rem", // font pill tipo/stato
-    iconSize: "0.9rem",
     iconSizeLarge: "1rem", // icone pill tipo/stato
     sortIconSize: "0.65rem",
     gap: "0.22rem",
@@ -256,23 +253,6 @@ class VdFilters extends HTMLElement {
                      transition:all 0.25s ease; font-size:${P.fontSizeLarge};
                      padding:0.3rem 0.4rem; height:${P.heightLarge};">
         <i class="bi ${icon}" style="font-size:${P.iconSizeLarge}; flex-shrink:0;"></i>
-        ${label ? `<span style="margin-left:0.4rem; overflow:hidden; text-overflow:ellipsis;">${label}</span>` : ""}
-      </button>
-    `;
-  }
-
-  // Pill piccola (mantenuta per compatibilità)
-  renderPill(value, label, icon) {
-    const P = VdFilters.PILL;
-    return `
-      <button type="button"
-              class="pill-btn btn d-flex align-items-center justify-content-center rounded-pill"
-              data-value="${value}"
-              style="flex:0 0 auto; border:1px solid #2a2a2a; background:#141414; color:#aaa;
-                     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-                     transition:all 0.25s ease; font-size:${P.fontSize};
-                     padding:${P.paddingX}; height:${P.height};">
-        <i class="bi ${icon}" style="font-size:${P.iconSize}; flex-shrink:0;"></i>
         ${label ? `<span style="margin-left:0.4rem; overflow:hidden; text-overflow:ellipsis;">${label}</span>` : ""}
       </button>
     `;

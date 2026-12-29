@@ -53,7 +53,7 @@ function applyFilters() {
   }
 
   const mediaList = document.querySelector("vd-media-list");
-  mediaList.render(filtered, currentUser, sort, tmdbRatings);
+  mediaList.render(filtered, sort, tmdbRatings);
 }
 
 // ── PWA: prevent back-button returning to splash ──────────

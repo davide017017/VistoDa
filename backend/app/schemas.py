@@ -19,12 +19,6 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 # =========================
 
 
-# Input registrazione
-class UserCreate(BaseModel):
-    email: EmailStr  # Email valida obbligatoria
-    password: str = Field(min_length=6)
-
-
 # Input login
 class UserLogin(BaseModel):
     email: EmailStr
@@ -47,11 +41,6 @@ class UserOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
-
-
-# Payload interno JWT
-class TokenPayload(BaseModel):
-    sub: Optional[int] = None
 
 
 # Input modifica nickname

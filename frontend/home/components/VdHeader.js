@@ -3,7 +3,6 @@ import { escapeHtml } from "../../shared/escapeHtml.js";
 class VdHeader extends HTMLElement {
   connectedCallback() {
     this._user = null;
-    this._stats = null;
 
     this.innerHTML = `
       <style>
@@ -88,7 +87,7 @@ class VdHeader extends HTMLElement {
     this.querySelector("#nickname").addEventListener("click", () => {
       const modal = this.querySelector("#nickNameModalComponent");
       if (modal && this._user) {
-        modal.open(this._user, this._stats);
+        modal.open(this._user);
       }
     });
   }
@@ -114,11 +113,6 @@ class VdHeader extends HTMLElement {
     }
 
     nicknameEl.innerHTML = `${escapeHtml(user.nickname)}${badge}`;
-  }
-
-  // Chiamare quando si hanno i dati delle statistiche
-  setStats(stats) {
-    this._stats = stats;
   }
 }
 
