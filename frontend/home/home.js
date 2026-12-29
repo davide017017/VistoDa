@@ -17,6 +17,7 @@ function showToast(msg) {
 
 let allMedia = [];
 let currentUser = null;
+let loaded = false;
 
 let currentFilters = {
   type: "all",
@@ -36,6 +37,8 @@ function refreshStats() {
 }
 
 function applyFilters() {
+  if (!loaded) return;
+
   const { type, status, search, sort } = currentFilters;
 
   let filtered = allMedia.filter((item) => {
@@ -70,26 +73,47 @@ function hideOverlay() {
   _overlay.classList.add("hidden");
   setTimeout(() => {
     _overlay.style.display = "none";
+    clearInterval(window._vdMsgInterval);
   }, 500);
 }
 
-async function init() {
-  const header = document.querySelector("vd-header");
-  const mediaList = document.querySelector("vd-media-list");
-  const filters = document.querySelector("vd-filters");
+async function loadMedia() {
+  allMedia = await fetchMedia();
+  loaded = true;
+  applyFilters();
+  refreshStats();
+}
 
+async function loadPage() {
   try {
-    // 👤 Carica utente
     currentUser = await fetchCurrentUser();
-    header.setUser(currentUser);
-
-    // 🎬 Carica media
-    allMedia = await fetchMedia();
-    applyFilters();
-    refreshStats();
+    document.querySelector("vd-header").setUser(currentUser);
+    await loadMedia();
+  } catch (err) {
+    document
+      .querySelector("vd-media-list")
+      .showLoadError(err.message, loadPage);
   } finally {
     hideOverlay();
   }
+}
+
+// Il salvataggio è già riuscito: un errore qui riguarda solo l'elenco
+async function reloadAfterSave(message) {
+  mismatchIds = new Set();
+  tmdbRatings = new Map();
+  try {
+    await loadMedia();
+    showToast(message);
+  } catch {
+    showToast(`${message}, ma l'elenco non è aggiornato. Ricarica la pagina`);
+  }
+}
+
+function init() {
+  const header = document.querySelector("vd-header");
+  const mediaList = document.querySelector("vd-media-list");
+  const filters = document.querySelector("vd-filters");
 
   // 🎛 Filtri
   document.addEventListener("filters-change", async (e) => {
@@ -123,22 +147,32 @@ async function init() {
     if (currentFilters.sort === "year_mismatch") applyFilters();
   });
 
-  // ➕ Create media
-  document.addEventListener("create-media", async (e) => {
-    try {
-      await createMedia(e.detail);
-      allMedia = await fetchMedia();
-      mismatchIds = new Set();
-      tmdbRatings = new Map();
-      applyFilters();
-      refreshStats();
-    } catch (err) {
-      showToast(err.message);
-    }
-  });
+  document.addEventListener("save-error", (e) => showToast(e.detail.message));
 
-  // ✏️ Edit
   const mediaModal = document.querySelector("vd-media-modal");
+
+  async function saveMedia(save, message) {
+    try {
+      await save();
+    } catch (err) {
+      mediaModal.confirmError();
+      showToast(`Non salvato. ${err.message}`);
+      return;
+    }
+    mediaModal.confirmSuccess();
+    await reloadAfterSave(message);
+  }
+
+  document.addEventListener("create-media", (e) =>
+    saveMedia(() => createMedia(e.detail), "Aggiunto con successo"),
+  );
+
+  document.addEventListener("edit-media", (e) =>
+    saveMedia(
+      () => updateMedia(e.detail.id, e.detail),
+      "Modificato con successo",
+    ),
+  );
 
   document.addEventListener("open-create-modal", () => {
     mediaModal.openCreate();
@@ -146,20 +180,6 @@ async function init() {
 
   document.addEventListener("open-edit-modal", (e) => {
     mediaModal.openEdit(e.detail);
-  });
-
-  document.addEventListener("edit-media", async (e) => {
-    try {
-      await updateMedia(e.detail.id, e.detail);
-      allMedia = await fetchMedia();
-      mismatchIds = new Set();
-      tmdbRatings = new Map();
-      applyFilters();
-      refreshStats();
-      showToast("Modificato con successo");
-    } catch (err) {
-      showToast(err.message);
-    }
   });
 
   // ✏️ Nickname
@@ -198,16 +218,14 @@ async function init() {
       deleteModal.hide();
       try {
         await deleteMedia(pendingDeleteId);
-        allMedia = await fetchMedia();
-        mismatchIds = new Set();
-        tmdbRatings = new Map();
-        applyFilters();
-        refreshStats();
-        showToast("Eliminato con successo");
       } catch (err) {
-        showToast(err.message);
+        showToast(`Non eliminato. ${err.message}`);
+        return;
       }
+      await reloadAfterSave("Eliminato con successo");
     });
+
+  loadPage();
 }
 
 init();

@@ -122,6 +122,23 @@ class VdMediaList extends HTMLElement {
     tempImg.src = url;
   }
 
+  showLoadError(message, onRetry) {
+    const container = this.querySelector("#mediaContainer");
+    container.innerHTML = `
+      <div class="text-center text-secondary py-4" role="alert">
+        <p id="loadErrorMsg"></p>
+        <button type="button" class="btn btn-outline-secondary btn-sm">Riprova</button>
+      </div>
+    `;
+    container.querySelector("#loadErrorMsg").textContent = message;
+    const btn = container.querySelector("button");
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.textContent = "Caricamento...";
+      onRetry();
+    });
+  }
+
   _renderTmdbRating(row, tmdbRating) {
     const ratingWrap = row.querySelector(".vd-rating-wrap");
     if (!ratingWrap) return;
@@ -214,7 +231,12 @@ class VdMediaList extends HTMLElement {
         } catch (err) {
           btn.style.pointerEvents = "auto";
           btn.innerHTML = `<i class="bi bi-arrow-repeat"></i>`;
-          console.error("Errore aggiornamento anno:", err);
+          this.dispatchEvent(
+            new CustomEvent("save-error", {
+              detail: { message: err.message },
+              bubbles: true,
+            }),
+          );
         }
       });
   }

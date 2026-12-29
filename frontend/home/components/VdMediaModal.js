@@ -341,6 +341,7 @@ class VdMediaModal extends HTMLElement {
     this._currentId = null;
     this._selectedType = null;
     this._selectedStatus = null;
+    this._saving = false;
 
     const toggle = this.querySelector("#advancedToggle");
     const body = this.querySelector("#advancedBody");
@@ -462,6 +463,8 @@ class VdMediaModal extends HTMLElement {
         visto_il,
       };
 
+      this._setSaving(true);
+
       if (this._currentId) {
         detail.id = this._currentId;
         document.dispatchEvent(
@@ -472,8 +475,23 @@ class VdMediaModal extends HTMLElement {
           new CustomEvent("create-media", { detail, bubbles: true }),
         );
       }
-      this._modal.hide();
     });
+  }
+
+  _setSaving(saving) {
+    this._saving = saving;
+    this.querySelector("#mediaSave").disabled = saving;
+  }
+
+  // Esito del salvataggio: la finestra si chiude solo se è riuscito
+  confirmSuccess() {
+    if (!this._saving) return;
+    this._setSaving(false);
+    this._modal.hide();
+  }
+
+  confirmError() {
+    this._setSaving(false);
   }
 
   _selectPill(containerId, activeBtn) {
@@ -484,6 +502,7 @@ class VdMediaModal extends HTMLElement {
   }
 
   _resetFields() {
+    this._setSaving(false);
     [
       "#mediaTitle",
       "#mediaRating",
