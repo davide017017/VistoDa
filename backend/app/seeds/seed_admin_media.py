@@ -41,6 +41,7 @@ def seed_admin_media() -> None:
                         year=item.get("year"),
                         rating=Decimal(str(rating)) if rating is not None else None,
                         notes=item.get("notes"),
+                        visto_il=item.get("visto_il"),
                         created_at=(  # ← era updated_at
                             datetime.fromisoformat(created_at_str)
                             if created_at_str
