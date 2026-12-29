@@ -1,68 +1,66 @@
-# 🎬 VistoDa
+# VistoDa
 
-> Track movies and series you've watched — minimal, fast, clean.
+Personal tracker for movies, series, anime and stand-up shows, with a read-only demo.
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-vistoda.netlify.app-00C7B7?style=for-the-badge&logo=netlify)](https://vistoda.netlify.app/)
+Live: [vistoda.netlify.app](https://vistoda.netlify.app/) (use "Accedi come Demo", no account needed)
 
----
+![VistoDa preview](./screenshot.png)
 
 ## Stack
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00)
-![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JS-ESModules-F7DF1E?logo=javascript&logoColor=black)
-![Netlify](https://img.shields.io/badge/Deploy-Netlify-00C7B7?logo=netlify&logoColor=white)
+- Backend: Python, FastAPI, SQLAlchemy, PostgreSQL, JWT
+- Frontend: vanilla JavaScript (ES modules, Web Components), Bootstrap 5
+- Hosting: Netlify (frontend), Render (backend)
+- Movie data: TMDB API
 
----
+## Local development
 
-## Features
+Backend (Python 3.12, commands for Windows PowerShell):
 
-- 🔐 JWT Authentication
-- 👀 Demo read-only mode — try it instantly, no signup
-- 🧩 Modular frontend (Vanilla JS + ES Modules)
-- ⚙️ Environment-based config
-- 🌐 Production-ready CORS
-
----
-
-[![Preview](./screenshot.png)](https://vistoda.netlify.app/)
-
----
-
-## Try the Demo
-
-👉 **[https://vistoda.netlify.app/](https://vistoda.netlify.app/)**
-
-Use the **Demo** login on the homepage — no account needed.
-
----
-
-## Local Development
-
-```bash
-# Backend
+```powershell
+cd backend
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 uvicorn app.main:app --reload
-
-# Frontend
-# Open with Live Server (VSCode)
 ```
 
----
+Create `backend/.env` before starting:
 
-## Project Structure
+| Variable | Description |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `JWT_SECRET` | Long random string |
+| `JWT_EXPIRE_MINUTES` | Token lifetime, default 1440 |
+| `ENV` | `development` or `production` |
+| `FRONTEND_URL` | Frontend origin, required in production |
+| `TMDB_READ_TOKEN` | TMDB read access token |
+| `AUTO_CREATE_TABLES` | `1` creates tables and seeds initial data on startup |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_ADMIN_NICKNAME` | Initial account |
+| `SEED_DEMO_EMAIL`, `SEED_DEMO_PASSWORD`, `SEED_DEMO_NICKNAME` | Demo account |
 
+Use a separate development database: with `AUTO_CREATE_TABLES=1` the app writes to whatever `DATABASE_URL` points to.
+
+Frontend: open the `frontend` folder in VS Code and start Live Server on port 5500.
+
+## Tests
+
+From `backend`, with the virtual environment active. They use an in-memory SQLite database.
+
+```powershell
+pip install pytest httpx
+python -m pytest
 ```
 
-├── app/          # FastAPI backend
-│   ├── main.py
-│   ├── models/
-│   ├── routes/
-│   └── auth/
-└── frontend/     # Vanilla JS frontend
-    ├── index.html
-    ├── js/
-    └── css/
+## Structure
+
 ```
+backend/app/        FastAPI app (routers, models, schemas, seeds)
+backend/tests/      Tests
+frontend/home/      Main page, components and services
+frontend/login/     Login page
+frontend/shared/    Shared modules
+sync_from_db.py     Exports the media list to local JSON files
+```
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.

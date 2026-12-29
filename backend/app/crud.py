@@ -1,18 +1,7 @@
-# =========================================================
-# CRUD Layer — Media
-# Responsabilità:
-# - Accesso DB
-# - Nessuna logica HTTP
-# - Nessuna gestione JWT
-# =========================================================
-
 from sqlalchemy.orm import Session
 from . import models, schemas
 
 
-# -------------------------
-# CREATE
-# -------------------------
 def create_media(db: Session, user_id: int, data: schemas.MediaCreate):
     media = models.Media(**data.model_dump(), user_id=user_id)
     db.add(media)
@@ -21,9 +10,6 @@ def create_media(db: Session, user_id: int, data: schemas.MediaCreate):
     return media
 
 
-# -------------------------
-# LIST
-# -------------------------
 def get_user_media(db: Session, user_id: int):
     return (
         db.query(models.Media)
@@ -33,9 +19,6 @@ def get_user_media(db: Session, user_id: int):
     )
 
 
-# -------------------------
-# GET ONE
-# -------------------------
 def get_media(db: Session, user_id: int, media_id: int):
     return (
         db.query(models.Media)
@@ -47,9 +30,6 @@ def get_media(db: Session, user_id: int, media_id: int):
     )
 
 
-# -------------------------
-# UPDATE
-# -------------------------
 def update_media(
     db: Session,
     media: models.Media,
@@ -63,9 +43,6 @@ def update_media(
     return media
 
 
-# -------------------------
-# DELETE
-# -------------------------
 def delete_media(db: Session, media: models.Media):
     db.delete(media)
     db.commit()

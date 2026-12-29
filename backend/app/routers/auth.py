@@ -11,9 +11,6 @@ import os
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
 
-# -------------------------
-# LOGIN
-# -------------------------
 @router.post("/login", response_model=schemas.Token)
 def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
 
@@ -40,25 +37,16 @@ def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
     return {"access_token": token, "token_type": "bearer"}
 
 
-# -------------------------
-# GET CURRENT USER
-# -------------------------
 @router.get("/me", response_model=schemas.UserOut)
 def get_me(user: models.User = Depends(get_current_user)):
     return user
 
 
-# -------------------------
-# CONFIG (TMDB token, ecc.)
-# -------------------------
 @router.get("/config", response_model=schemas.ConfigOut)
 def get_config(user: models.User = Depends(get_current_user)):
     return {"tmdb_token": os.getenv("TMDB_READ_TOKEN", "")}
 
 
-# -------------------------
-# UPDATE NICKNAME
-# -------------------------
 @router.patch("/me/nickname", response_model=schemas.NicknameOut)
 def update_nickname(
     data: schemas.NicknameUpdate,
@@ -78,9 +66,6 @@ def update_nickname(
     return {"nickname": user.nickname}
 
 
-# -------------------------
-# DEMO LOGIN
-# -------------------------
 @router.post("/demo", response_model=schemas.Token)
 def demo_login(db: Session = Depends(get_db)):
 

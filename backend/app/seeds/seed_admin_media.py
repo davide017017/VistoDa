@@ -31,7 +31,7 @@ def seed_admin_media() -> None:
 
             for item in media_list:
                 rating = item.get("rating")
-                created_at_str = item.get("created_at")  # ← era updated_at
+                created_at_str = item.get("created_at")
                 db.add(
                     Media(
                         user_id=user.id,
@@ -42,7 +42,7 @@ def seed_admin_media() -> None:
                         rating=Decimal(str(rating)) if rating is not None else None,
                         notes=item.get("notes"),
                         visto_il=item.get("visto_il"),
-                        created_at=(  # ← era updated_at
+                        created_at=(
                             datetime.fromisoformat(created_at_str)
                             if created_at_str
                             else None

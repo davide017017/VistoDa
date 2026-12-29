@@ -133,7 +133,7 @@ class VdNickNameModal extends HTMLElement {
           margin: 0.75rem 0 0.6rem;
         }
 
-        /* Section label — più grande, più chiaro, centrato */
+        /* Section label */
         #nickNameModal .vd-section-label {
           font-size: 0.72rem;
           text-transform: uppercase;

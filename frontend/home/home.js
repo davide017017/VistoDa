@@ -66,7 +66,6 @@ window.addEventListener("popstate", () => {
   setTimeout(() => (_backGuard = false), 100);
 });
 
-// ── Loading overlay helpers ────────────────────────────────
 const _overlay = document.getElementById("vd-loading-overlay");
 function hideOverlay() {
   if (!_overlay) return;
@@ -115,7 +114,6 @@ function init() {
   const mediaList = document.querySelector("vd-media-list");
   const filters = document.querySelector("vd-filters");
 
-  // 🎛 Filtri
   document.addEventListener("filters-change", async (e) => {
     const newSort = e.detail.sort;
     currentFilters = { ...currentFilters, ...e.detail };
@@ -130,12 +128,10 @@ function init() {
     applyFilters();
   });
 
-  // 🔴 Rating TMDB caricato lazy (scroll normale)
   document.addEventListener("tmdb-rating-loaded", (e) => {
     tmdbRatings.set(String(e.detail.id), e.detail.tmdbRating);
   });
 
-  // 🔴 Discrepanze anno
   document.addEventListener("year-mismatch-found", (e) => {
     mismatchIds.add(String(e.detail.id));
   });
@@ -182,7 +178,6 @@ function init() {
     mediaModal.openEdit(e.detail);
   });
 
-  // ✏️ Nickname
   const nickModal = document.querySelector("vd-nick-name-modal");
 
   document.addEventListener("update-nickname", async (e) => {
@@ -198,7 +193,6 @@ function init() {
     }
   });
 
-  // 🗑 Delete
   const deleteModal = new bootstrap.Modal(
     document.getElementById("deleteModal"),
   );

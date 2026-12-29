@@ -7,9 +7,6 @@ from ..dependencies import get_db, get_current_user, block_demo
 router = APIRouter(prefix="/media", tags=["Media"])
 
 
-# -------------------------
-# CREATE
-# -------------------------
 @router.post("/", response_model=schemas.MediaOut)
 def create(
     data: schemas.MediaCreate,
@@ -19,9 +16,6 @@ def create(
     return crud.create_media(db, user.id, data)
 
 
-# -------------------------
-# LIST
-# -------------------------
 @router.get("/", response_model=list[schemas.MediaOut])
 def list_all(
     db: Session = Depends(get_db),
@@ -30,9 +24,6 @@ def list_all(
     return crud.get_user_media(db, user.id)
 
 
-# -------------------------
-# GET ONE
-# -------------------------
 @router.get("/{media_id}", response_model=schemas.MediaOut)
 def get_one(
     media_id: int,
@@ -50,9 +41,6 @@ def get_one(
     return media
 
 
-# -------------------------
-# UPDATE
-# -------------------------
 @router.put("/{media_id}", response_model=schemas.MediaOut)
 def update(
     media_id: int,
@@ -71,9 +59,6 @@ def update(
     return crud.update_media(db, media, data)
 
 
-# -------------------------
-# DELETE
-# -------------------------
 @router.delete("/{media_id}")
 def delete(
     media_id: int,

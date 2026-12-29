@@ -1,10 +1,3 @@
-# =========================================================
-# Shared Dependencies
-# Responsabilità:
-# - Gestione DB session
-# - Recupero utente autenticato
-# =========================================================
-
 from fastapi import Depends, HTTPException, status, Header
 from sqlalchemy.orm import Session
 from typing import Generator, Any
@@ -14,9 +7,6 @@ from . import models
 from .security import decode_token
 
 
-# -------------------------
-# DB session
-# -------------------------
 def get_db() -> Generator[Session, Any, None]:
     db = SessionLocal()
     try:
@@ -25,9 +15,6 @@ def get_db() -> Generator[Session, Any, None]:
         db.close()
 
 
-# -------------------------
-# Current authenticated user
-# -------------------------
 def get_current_user(
     authorization: str = Header(...),
     db: Session = Depends(get_db),
@@ -57,9 +44,6 @@ def get_current_user(
     return user
 
 
-# -------------------------
-# Block demo user (read-only)
-# -------------------------
 def block_demo(
     user: models.User = Depends(get_current_user),
 ) -> models.User:

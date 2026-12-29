@@ -1,12 +1,3 @@
-# =========================================================
-# Pydantic Schemas — VistoDa
-# =========================================================
-# Layer API:
-# - Valida input
-# - Definisce output
-# - Filtra campi sensibili
-# =========================================================
-
 import re
 from datetime import datetime
 from typing import Literal, Optional
@@ -14,12 +5,6 @@ from decimal import Decimal
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
-# =========================
-# USER
-# =========================
-
-
-# Input login
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
@@ -37,33 +22,23 @@ class UserOut(BaseModel):
         from_attributes = True
 
 
-# Risposta login
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
 
 
-# Input modifica nickname
 class NicknameUpdate(BaseModel):
     nickname: str = Field(min_length=1, max_length=30)
 
 
-# Output modifica nickname
 class NicknameOut(BaseModel):
     nickname: str
 
 
-# Output config (token TMDB, ecc.)
 class ConfigOut(BaseModel):
     tmdb_token: str
 
 
-# =========================
-# MEDIA
-# =========================
-
-
-# Base comune
 class MediaBase(BaseModel):
     title: str = Field(min_length=1)
     type: Literal["film", "serie", "anime", "standup"]
@@ -83,12 +58,10 @@ class MediaBase(BaseModel):
         return v
 
 
-# Input creazione
 class MediaCreate(MediaBase):
     pass
 
 
-# Input update (parziale)
 class MediaUpdate(BaseModel):
     title: Optional[str] = None
     type: Optional[Literal["film", "serie", "anime", "standup"]] = None
@@ -108,7 +81,6 @@ class MediaUpdate(BaseModel):
         return v
 
 
-# Output media
 class MediaOut(MediaBase):
     id: int
     created_at: datetime

@@ -29,7 +29,6 @@ function showToast(msg) {
   }, 3000);
 }
 
-// Gestione login
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -62,7 +61,6 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   }
 });
 
-// Demo login
 document.getElementById("demoBtn").addEventListener("click", async () => {
   try {
     const res = await fetch(`${API_BASE_URL}/auth/demo`, {
