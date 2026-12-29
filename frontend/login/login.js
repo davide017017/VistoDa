@@ -44,7 +44,13 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     });
 
     if (!res.ok) {
-      showToast("Email o password errati");
+      if (res.status === 429) {
+        showToast("Troppi tentativi. Riprova tra 5 minuti");
+      } else if (res.status >= 500) {
+        showToast("Errore del server. Riprova tra poco");
+      } else {
+        showToast("Email o password errati");
+      }
       return;
     }
 

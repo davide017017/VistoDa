@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from .. import models, schemas
 from ..security import verify_password, create_access_token
 from ..dependencies import get_db, get_current_user, block_demo
+from ..login_limit import WINDOW_SECONDS, register_attempt, reset_attempts
 
 import os
 
@@ -16,6 +17,13 @@ router = APIRouter(prefix="/auth", tags=["Auth"])
 @router.post("/login", response_model=schemas.Token)
 def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
 
+    if not register_attempt(data.email):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many attempts",
+            headers={"Retry-After": str(WINDOW_SECONDS)},
+        )
+
     user: models.User | None = (
         db.query(models.User).filter(models.User.email == data.email).first()
     )
@@ -26,6 +34,7 @@ def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
             detail="Invalid credentials",
         )
 
+    reset_attempts(data.email)
     token = create_access_token(user.id)
 
     return {"access_token": token, "token_type": "bearer"}
