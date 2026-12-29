@@ -1,3 +1,5 @@
+import { escapeHtml } from "../../shared/escapeHtml.js";
+
 class VdHeader extends HTMLElement {
   connectedCallback() {
     this._user = null;
@@ -111,7 +113,7 @@ class VdHeader extends HTMLElement {
       `;
     }
 
-    nicknameEl.innerHTML = `${user.nickname ?? ""}${badge}`;
+    nicknameEl.innerHTML = `${escapeHtml(user.nickname)}${badge}`;
   }
 
   // Chiamare quando si hanno i dati delle statistiche

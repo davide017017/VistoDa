@@ -1,3 +1,5 @@
+import { escapeHtml } from "../../shared/escapeHtml.js";
+
 class VdTmdbReportModal extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
@@ -189,8 +191,8 @@ class VdTmdbReportModal extends HTMLElement {
             .map(
               (item) => `
               <div class="vd-tr-nf-item">
-                <span class="vd-tr-nf-title">${item.title}</span>
-                <span class="vd-tr-type-badge">${item.type}</span>
+                <span class="vd-tr-nf-title">${escapeHtml(item.title)}</span>
+                <span class="vd-tr-type-badge">${escapeHtml(item.type)}</span>
               </div>`,
             )
             .join("");

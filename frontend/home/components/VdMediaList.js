@@ -1,3 +1,4 @@
+import { escapeHtml } from "../../shared/escapeHtml.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
 import { updateMedia } from "../services/mediaService.js";
 
@@ -133,7 +134,7 @@ class VdMediaList extends HTMLElement {
 
     const tmdbPart = `
       <i class="bi bi-camera-video" style="font-size:0.6rem; color:#01b4e4; flex-shrink:0;"></i>
-      <span style="color:#7ab8d4; font-size:0.72rem;">${tmdbRating}</span>
+      <span style="color:#7ab8d4; font-size:0.72rem;">${escapeHtml(tmdbRating)}</span>
     `;
 
     ratingWrap.innerHTML =
@@ -362,8 +363,8 @@ class VdMediaList extends HTMLElement {
           </div>
           <img
             class="vd-poster-img"
-            data-title="${(item.title || "").replace(/"/g, "&quot;")}"
-            data-type="${item.type || ""}"
+            data-title="${escapeHtml(item.title)}"
+            data-type="${escapeHtml(item.type)}"
             src="" alt=""
             style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.3s ease;"
           />
@@ -372,37 +373,37 @@ class VdMediaList extends HTMLElement {
         <!-- INFO -->
         <div style="flex:1; min-width:0; padding:0.4rem 0.5rem; display:flex; flex-direction:column; justify-content:center;">
           <div style="font-weight:600; color:#e6d5b8; font-size:0.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            ${item.title}
+            ${escapeHtml(item.title)}
           </div>
           <small style="display:flex; flex-direction:column; gap:0.15rem;">
             <!-- RIGA 1: rating nostro + tmdb + tipo + anno -->
             <span style="color:#888; font-size:0.75rem; display:flex; align-items:center; gap:0.35rem; overflow:hidden;">
               <span class="vd-rating-wrap" style="display:inline-flex; align-items:center; gap:0.3rem;">
-                ${item.rating ? `<span>⭐ ${item.rating}</span><span style="color:#333;">·</span>` : ""}
+                ${item.rating ? `<span>⭐ ${escapeHtml(item.rating)}</span><span style="color:#333;">·</span>` : ""}
               </span>
-              <span><i class="bi ${typeIcon[item.type] || "bi-grid"}"></i> ${item.type}</span>
-              ${item.year ? `<span style="color:#333;">|</span><span class="vd-static-year">${item.year}</span>` : ""}
+              <span><i class="bi ${typeIcon[item.type] || "bi-grid"}"></i> ${escapeHtml(item.type)}</span>
+              ${item.year ? `<span style="color:#333;">|</span><span class="vd-static-year">${escapeHtml(item.year)}</span>` : ""}
               <span class="vd-year-wrap" style="display:inline-flex; align-items:center; gap:0.3rem;"></span>
             </span>
             <!-- RIGA 2: status + visto il -->
             <span style="color:#888; font-size:0.72rem; display:flex; align-items:center; gap:0.35rem;">
-              <span><i class="bi ${statusIcon[item.status] || "bi-circle"}"></i> <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${item.status}</span></span>
-              ${item.visto_il ? `<span style="color:#333;">|</span><i class="bi bi-eye-fill" style="color:#5a8a5a; font-size:0.6rem;"></i><span style="color:#5a8a5a; font-size:0.7rem;">${this._formatVistoIl(item.visto_il)}</span>` : ""}
+              <span><i class="bi ${statusIcon[item.status] || "bi-circle"}"></i> <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${escapeHtml(item.status)}</span></span>
+              ${item.visto_il ? `<span style="color:#333;">|</span><i class="bi bi-eye-fill" style="color:#5a8a5a; font-size:0.6rem;"></i><span style="color:#5a8a5a; font-size:0.7rem;">${escapeHtml(this._formatVistoIl(item.visto_il))}</span>` : ""}
             </span>
           </small>
         </div>
 
         <!-- ACTIONS -->
         <div class="d-flex align-items-center gap-2" style="flex-shrink:0; padding:0 0.5rem;">
-          <div class="info-btn" data-id="${item.id}" data-title="${item.title}"
+          <div class="info-btn" data-id="${item.id}" data-title="${escapeHtml(item.title)}"
             style="cursor:pointer; font-size:1.1rem; color:#6c757d; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:0.2s;"
             onmouseover="this.style.background='#6c757d'; this.style.color='#fff';"
             onmouseout="this.style.background='transparent'; this.style.color='#6c757d';">
             <i class="bi bi-info-circle"></i>
           </div>
           <div class="delete-btn"
-            data-id="${item.id}" data-title="${item.title}"
-            data-type="${item.type || ""}" data-year="${item.year || ""}" data-status="${item.status || ""}"
+            data-id="${item.id}" data-title="${escapeHtml(item.title)}"
+            data-type="${escapeHtml(item.type)}" data-year="${escapeHtml(item.year)}" data-status="${escapeHtml(item.status)}"
             style="cursor:pointer; font-size:1.1rem; color:#dc3545; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:0.2s;"
             onmouseover="this.style.background='#dc3545'; this.style.color='#fff';"
             onmouseout="this.style.background='transparent'; this.style.color='#dc3545';">

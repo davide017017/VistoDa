@@ -1,3 +1,4 @@
+import { escapeHtml } from "../../shared/escapeHtml.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
 
 class VdInfoModal extends HTMLElement {
@@ -171,13 +172,13 @@ class VdInfoModal extends HTMLElement {
     ].filter(Boolean);
 
     const posterHtml = info.posterUrl
-      ? `<img src="${info.posterUrl}" class="vd-poster" alt="${info.title}">`
+      ? `<img src="${escapeHtml(info.posterUrl)}" class="vd-poster" alt="${escapeHtml(info.title)}">`
       : `<div class="vd-poster-placeholder">
            <i class="bi bi-film" style="font-size:1.1rem;"></i>
          </div>`;
 
     const overviewHtml = info.overview
-      ? `<p class="vd-info-overview">${info.overview}</p>`
+      ? `<p class="vd-info-overview">${escapeHtml(info.overview)}</p>`
       : `<p style="color:#2a2a2a; font-size:0.75rem; font-style:italic; margin:0;">
            Nessuna descrizione
          </p>`;
@@ -186,8 +187,8 @@ class VdInfoModal extends HTMLElement {
       <div class="d-flex gap-3">
         ${posterHtml}
         <div style="flex:1; min-width:0;">
-          <div class="vd-info-title">${info.title}</div>
-          ${metaParts.length ? `<div class="vd-info-meta">${metaParts.join(" · ")}</div>` : ""}
+          <div class="vd-info-title">${escapeHtml(info.title)}</div>
+          ${metaParts.length ? `<div class="vd-info-meta">${escapeHtml(metaParts.join(" · "))}</div>` : ""}
           ${overviewHtml}
         </div>
       </div>
