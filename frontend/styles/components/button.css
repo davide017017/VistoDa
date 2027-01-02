@@ -29,3 +29,14 @@
 .vd-button--block {
   width: 100%;
 }
+
+.vd-button--icon {
+  flex-shrink: 0;
+  width: var(--vd-touch);
+  padding: 0;
+  color: var(--vd-color-text-muted);
+}
+
+.vd-button--icon:hover {
+  color: var(--vd-color-text);
+}

@@ -2,19 +2,9 @@ import { saveToken } from "../shared/auth.js";
 import { API_BASE_URL } from "../shared/config.js";
 import { timeoutSignal } from "../shared/api.js";
 import { setIcon } from "../shared/icon.js";
+import { showToast } from "../shared/toast.js";
 
-function showToast(msg) {
-  const toast = document.createElement("div");
-  toast.textContent = msg;
-  toast.className = "vd-toast vd-toast--center vd-toast--error";
-  toast.setAttribute("role", "alert");
-  document.body.appendChild(toast);
-  requestAnimationFrame(() => toast.classList.add("vd-toast--visible"));
-  setTimeout(() => {
-    toast.classList.remove("vd-toast--visible");
-    toast.addEventListener("transitionend", () => toast.remove());
-  }, 3000);
-}
+const showError = (msg) => showToast(msg, { error: true });
 
 const loginBtn = document.getElementById("loginBtn");
 const demoBtn = document.getElementById("demoBtn");
@@ -59,11 +49,11 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
     if (!res.ok) {
       if (res.status === 429) {
-        showToast("Troppi tentativi. Riprova tra 5 minuti");
+        showError("Troppi tentativi. Riprova tra 5 minuti");
       } else if (res.status >= 500) {
-        showToast("Errore del server. Riprova tra poco");
+        showError("Errore del server. Riprova tra poco");
       } else {
-        showToast("Email o password errati");
+        showError("Email o password errati");
       }
       setPending(null);
       return;
@@ -73,7 +63,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     saveToken(data.access_token);
     window.location.href = "../home/home.html";
   } catch {
-    showToast(
+    showError(
       signal.aborted
         ? "Il server non risponde. Riprova"
         : "Errore di connessione",
@@ -92,7 +82,7 @@ demoBtn.addEventListener("click", async () => {
     });
 
     if (!res.ok) {
-      showToast("Demo momentaneamente non disponibile");
+      showError("Demo momentaneamente non disponibile");
       setPending(null);
       return;
     }
@@ -101,7 +91,7 @@ demoBtn.addEventListener("click", async () => {
     saveToken(data.access_token);
     window.location.href = "../home/home.html";
   } catch {
-    showToast(
+    showError(
       signal.aborted
         ? "Il server non risponde. Riprova"
         : "Errore di connessione",

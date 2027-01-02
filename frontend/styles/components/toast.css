@@ -1,31 +1,42 @@
-/* Notifica. È visibile solo con --visible, così può comparire in dissolvenza */
+/* Notifica (shared/toast.js). È un popover: il browser la mette sopra a tutto */
 .vd-toast {
-  position: fixed;
-  z-index: var(--vd-z-toast);
+  inset: var(--vd-space-4) auto auto 50%;
+  margin: 0;
   width: max-content;
-  max-width: calc(100vw - 2 * var(--vd-space-4));
-  padding: var(--vd-space-3) var(--vd-space-5);
+  max-width: min(calc(100vw - 2 * var(--vd-space-4)), 22rem);
+  padding: var(--vd-space-1) var(--vd-space-1) var(--vd-space-1) var(--vd-space-4);
   border: 1px solid var(--vd-color-border);
   border-radius: var(--vd-radius-md);
   color: var(--vd-color-text);
   background-color: var(--vd-color-surface-raised);
   box-shadow: var(--vd-shadow-glow);
-  text-align: center;
+  font-size: var(--vd-text-sm);
+  line-height: var(--vd-leading-normal);
+  transform: translateX(-50%);
   opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--vd-duration-fast) ease;
+  transition:
+    opacity var(--vd-duration-fast) ease,
+    overlay var(--vd-duration-fast) allow-discrete,
+    display var(--vd-duration-fast) allow-discrete;
 }
 
-.vd-toast--visible {
+.vd-toast:popover-open {
+  display: flex;
+  align-items: center;
+  gap: var(--vd-space-2);
   opacity: 1;
+}
+
+@starting-style {
+  .vd-toast:popover-open {
+    opacity: 0;
+  }
 }
 
 .vd-toast--error {
   border-color: var(--vd-color-danger);
 }
 
-.vd-toast--center {
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.vd-toast__message {
+  flex: 1;
 }

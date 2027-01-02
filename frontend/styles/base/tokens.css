@@ -62,12 +62,9 @@
   --vd-shadow-card: 0 1rem 3rem rgba(0, 0, 0, 0.175);
   --vd-shadow-glow: 0 0 0.75rem rgba(140, 122, 91, 0.3);
 
-  /* Livelli: notifica e caricamento stanno sopra alle finestre (1055 in Bootstrap) */
-  --vd-z-raised: 1;
-  --vd-z-dialog: 1050;
-  --vd-z-tooltip: 1060;
-  --vd-z-overlay: 1070;
-  --vd-z-toast: 1080;
+  /* Livelli. Finestre e notifica non ne hanno bisogno: le mette sopra il browser */
+  --vd-z-tooltip: 10;
+  --vd-z-overlay: 20;
 
   /* Movimento */
   --vd-duration-fast: 0.2s;

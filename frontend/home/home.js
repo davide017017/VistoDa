@@ -6,26 +6,17 @@ import {
   deleteMedia,
 } from "./services/mediaService.js";
 import { STATUS_LABELS } from "../shared/labels.js";
+import { showToast } from "../shared/toast.js";
 import { fetchCurrentUser, updateNickname } from "./services/userService.js";
 
 requireAuth();
 
-let toastTimer;
-
-function showToast(msg, { sticky = false } = {}) {
-  document.getElementById("appToastMsg").textContent = msg;
-  const toast = bootstrap.Toast.getOrCreateInstance("#appToast", {
-    autohide: false,
-  });
-  toast.show();
-  clearTimeout(toastTimer);
-  if (!sticky) toastTimer = setTimeout(() => toast.hide(), 5000);
-}
-
 // Se l'esito è incerto l'avviso resta finché non lo si chiude
 function showSaveError(err, prefix = "") {
-  if (err.uncertain) showToast(err.message, { sticky: true });
-  else showToast(prefix + err.message);
+  showToast(err.uncertain ? err.message : prefix + err.message, {
+    error: true,
+    sticky: err.uncertain,
+  });
 }
 
 let allMedia = [];

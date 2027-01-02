@@ -36,7 +36,7 @@ svg {
   max-width: 100%;
 }
 
-:focus-visible {
-  outline: 2px solid var(--vd-color-gold-light);
-  outline-offset: 2px;
+/* !important: nessuna regola display di un componente deve mostrare ciò che è nascosto */
+[hidden] {
+  display: none !important;
 }
