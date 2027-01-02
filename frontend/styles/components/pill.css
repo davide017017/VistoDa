@@ -1,0 +1,46 @@
+/* Scelta a pillola: quella attiva ha aria-pressed="true" */
+.vd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vd-space-3) var(--vd-space-2);
+}
+
+.vd-pill {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vd-space-1);
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0 var(--vd-space-2);
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-pill);
+  font-size: var(--vd-text-xs);
+  white-space: nowrap;
+  color: var(--vd-color-text-soft);
+  background-color: var(--vd-color-surface);
+  transition:
+    color var(--vd-duration-fast) ease,
+    background-color var(--vd-duration-fast) ease,
+    border-color var(--vd-duration-fast) ease;
+}
+
+/* Area di tocco di 44 px attorno a un disegno di 32 */
+.vd-pill::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+
+.vd-pill:hover {
+  border-color: var(--vd-color-text-muted);
+}
+
+.vd-pill[aria-pressed="true"] {
+  border-color: var(--vd-color-gold);
+  color: var(--vd-color-on-gold);
+  background-color: var(--vd-color-gold);
+  box-shadow: var(--vd-shadow-glow);
+}

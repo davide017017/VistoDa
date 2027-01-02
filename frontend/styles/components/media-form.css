@@ -1,0 +1,117 @@
+/* Modulo nuovo/modifica */
+.vd-media-form {
+  display: grid;
+  gap: var(--vd-space-3);
+}
+
+.vd-media-form__required {
+  display: grid;
+  gap: var(--vd-space-3);
+  padding: var(--vd-space-3);
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-md);
+  background-color: var(--vd-color-bg);
+}
+
+.vd-media-form__section {
+  display: flex;
+  align-items: center;
+  gap: var(--vd-space-2);
+  margin: 0;
+  font-size: var(--vd-text-xs);
+  font-weight: 400;
+  line-height: var(--vd-leading-normal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vd-color-text-muted);
+}
+
+.vd-media-form__section--required {
+  color: var(--vd-color-gold-text);
+}
+
+.vd-media-form__section::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.vd-media-form__rating-icon {
+  color: var(--vd-color-rating);
+}
+
+.vd-media-form__seen-icon {
+  color: var(--vd-color-success);
+}
+
+.vd-media-form__hint {
+  display: block;
+  margin: 0;
+  font-size: var(--vd-text-xs);
+  text-align: center;
+  color: var(--vd-color-text-muted);
+}
+
+/* Sui telefoni più stretti le parti della data stanno una sotto l'altra */
+.vd-media-form__date {
+  display: grid;
+  gap: var(--vd-space-2);
+}
+
+.vd-media-form__date-part {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: center;
+}
+
+.vd-media-form__notes {
+  resize: none;
+}
+
+.vd-media-form__advanced {
+  border-top: 1px dashed var(--vd-color-border);
+}
+
+.vd-media-form__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vd-space-2);
+  min-height: var(--vd-touch);
+  font-size: var(--vd-text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vd-color-text-muted);
+  cursor: pointer;
+}
+
+.vd-media-form__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.vd-media-form__toggle::before {
+  content: "▾";
+  transition: transform var(--vd-duration-fast) ease;
+}
+
+.vd-media-form__advanced[open] .vd-media-form__toggle::before {
+  color: var(--vd-color-gold-text);
+  transform: rotate(180deg);
+}
+
+.vd-media-form__advanced .vd-field__label {
+  margin-top: var(--vd-space-2);
+}
+
+@media (min-width: 22.5rem) {
+  .vd-media-form__date {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  .vd-media-form__date-part {
+    grid-template-columns: 1fr;
+    gap: var(--vd-space-1);
+  }
+}

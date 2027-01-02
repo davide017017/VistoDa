@@ -59,3 +59,17 @@
   background-color: var(--vd-color-danger);
   font-size: var(--vd-text-sm);
 }
+
+.vd-button--save {
+  padding-inline: var(--vd-space-5);
+  color: var(--vd-color-on-gold);
+  background-color: var(--vd-color-gold);
+  font-size: var(--vd-text-sm);
+  font-weight: var(--vd-weight-bold);
+}
+
+/* In attesa: resta raggiungibile, così non si perde il focus */
+.vd-button[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}

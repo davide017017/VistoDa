@@ -41,3 +41,35 @@
   color: var(--vd-color-text-muted);
   background-color: transparent;
 }
+
+/* Nelle finestre: etichetta centrata e campo con il bordo */
+.vd-field__label--caps {
+  display: block;
+  margin-bottom: var(--vd-space-1);
+  font-size: var(--vd-text-xs);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--vd-color-text-soft);
+}
+
+.vd-field__control--outlined {
+  border: 1px solid var(--vd-color-border);
+  background-color: var(--vd-color-bg);
+}
+
+.vd-field__control::placeholder {
+  color: var(--vd-color-text-muted);
+  opacity: 1;
+}
+
+.vd-field__control[aria-invalid="true"] {
+  border-color: var(--vd-color-danger);
+}
+
+.vd-field__error {
+  margin: var(--vd-space-1) 0 0;
+  font-size: var(--vd-text-sm);
+  text-align: center;
+  color: var(--vd-color-danger-text);
+}

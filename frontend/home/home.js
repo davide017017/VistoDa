@@ -61,13 +61,6 @@ function applyFilters() {
   mediaList.render(filtered, sort, tmdbRatings);
 }
 
-// Il modulo nuovo/modifica usa ancora Bootstrap
-function closeTopWindow() {
-  if (closeTopDialog()) return;
-  const modal = document.querySelector(".modal.show");
-  if (modal) bootstrap.Modal.getInstance(modal).hide();
-}
-
 // ── "Indietro" chiude la finestra aperta e non torna alla splash ──
 history.pushState(null, "", window.location.href);
 let _backGuard = false;
@@ -75,7 +68,7 @@ window.addEventListener("popstate", () => {
   if (_backGuard) return;
   _backGuard = true;
   history.pushState(null, "", location.href);
-  closeTopWindow();
+  closeTopDialog();
   setTimeout(() => (_backGuard = false), 100);
 });
 

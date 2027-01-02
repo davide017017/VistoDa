@@ -1,0 +1,52 @@
+/* Numero con i pulsanti − e + */
+.vd-counter {
+  display: flex;
+  gap: var(--vd-space-1);
+}
+
+/* Il blocco nel selettore serve a vincere sui margini di .vd-field__control */
+.vd-counter .vd-counter__input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0;
+  text-align: center;
+  appearance: textfield;
+}
+
+.vd-counter__input::-webkit-inner-spin-button,
+.vd-counter__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.vd-counter__button {
+  flex-shrink: 0;
+  width: var(--vd-touch);
+  min-height: var(--vd-touch);
+  padding: 0;
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-sm);
+  color: var(--vd-color-text-soft);
+  background-color: var(--vd-color-bg);
+}
+
+.vd-counter__button:hover {
+  border-color: var(--vd-color-gold);
+  color: var(--vd-color-gold-text);
+}
+
+.vd-counter__button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Tre contatori affiancati: pulsanti stretti, sempre alti 44 px */
+@media (min-width: 22.5rem) {
+  .vd-counter--compact {
+    gap: 2px;
+  }
+
+  .vd-counter--compact .vd-counter__button {
+    width: 1.75rem;
+  }
+}
