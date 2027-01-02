@@ -75,9 +75,9 @@ window.addEventListener("popstate", () => {
 const _overlay = document.getElementById("vd-loading-overlay");
 function hideOverlay() {
   if (!_overlay) return;
-  _overlay.classList.add("hidden");
+  _overlay.classList.add("vd-loader--leaving");
   setTimeout(() => {
-    _overlay.style.display = "none";
+    _overlay.hidden = true;
     clearInterval(window._vdMsgInterval);
   }, 500);
 }

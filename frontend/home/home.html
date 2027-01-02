@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="../styles/components/filters.css" />
     <link rel="stylesheet" href="../styles/components/header.css" />
     <link rel="stylesheet" href="../styles/components/icon.css" />
+    <link rel="stylesheet" href="../styles/components/loader.css" />
     <link rel="stylesheet" href="../styles/components/media-form.css" />
     <link rel="stylesheet" href="../styles/components/media-info.css" />
     <link rel="stylesheet" href="../styles/components/media-list.css" />
@@ -37,116 +38,33 @@
     <link rel="stylesheet" href="../styles/components/stats.css" />
     <link rel="stylesheet" href="../styles/components/tmdb-report.css" />
     <link rel="stylesheet" href="../styles/components/toast.css" />
+    <link rel="stylesheet" href="../styles/components/tool.css" />
+    <link rel="stylesheet" href="../styles/pages/home.css" />
 
     <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico" />
-
-    <style>
-      /* ── Film-reel loading overlay ───────────────────────── */
-      @keyframes vd-reel-spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      #vd-loading-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 9990;
-        background: #0f0f0f;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1.6rem;
-        transition: opacity 0.45s ease;
-      }
-      #vd-loading-overlay.hidden {
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      #vd-reel {
-        width: 64px;
-        height: 64px;
-        position: relative;
-        animation: vd-reel-spin 1.6s linear infinite;
-      }
-      .vd-reel-ring {
-        position: absolute;
-        inset: 0;
-        border: 2px solid #8c7a5b;
-        border-radius: 50%;
-        opacity: 0.65;
-      }
-      .vd-reel-hub {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 13px;
-        height: 13px;
-        background: #8c7a5b;
-        border-radius: 50%;
-      }
-      .vd-reel-spoke {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 17px;
-        height: 2px;
-        background: #8c7a5b;
-        transform-origin: 0% 50%;
-        opacity: 0.55;
-      }
-      .vd-reel-hole {
-        position: absolute;
-        width: 6px;
-        height: 6px;
-        background: #0f0f0f;
-        border: 1.5px solid #8c7a5b;
-        border-radius: 50%;
-        opacity: 0.75;
-      }
-      .vd-loading-label {
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.18em;
-        color: #c8b898;
-        font-family: "Courier New", monospace;
-        transition: opacity 0.3s ease;
-      }
-    </style>
   </head>
 
   <body class="min-vh-100" style="background-color: #0f0f0f; color: #eaeaea">
-    <div id="vd-loading-overlay">
-      <div id="vd-reel">
-        <div class="vd-reel-ring"></div>
-        <div class="vd-reel-hub"></div>
-        <!-- 3 spokes at 0° / 120° / 240° -->
-        <div
-          class="vd-reel-spoke"
-          style="transform: translateY(-50%) rotate(0deg)"
-        ></div>
-        <div
-          class="vd-reel-spoke"
-          style="transform: translateY(-50%) rotate(120deg)"
-        ></div>
-        <div
-          class="vd-reel-spoke"
-          style="transform: translateY(-50%) rotate(240deg)"
-        ></div>
-        <!-- 8 sprocket holes on a circle of radius 24px around center (32,32) -->
-        <div class="vd-reel-hole" style="top: 29px; left: 53px"></div>
-        <div class="vd-reel-hole" style="top: 46px; left: 46px"></div>
-        <div class="vd-reel-hole" style="top: 53px; left: 29px"></div>
-        <div class="vd-reel-hole" style="top: 46px; left: 12px"></div>
-        <div class="vd-reel-hole" style="top: 29px; left: 5px"></div>
-        <div class="vd-reel-hole" style="top: 12px; left: 12px"></div>
-        <div class="vd-reel-hole" style="top: 5px; left: 29px"></div>
-        <div class="vd-reel-hole" style="top: 12px; left: 46px"></div>
-      </div>
-      <span class="vd-loading-label" id="vd-loading-msg">Caricamento</span>
+    <div class="vd-loader" id="vd-loading-overlay">
+      <svg class="vd-loader__reel" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" opacity="0.65" />
+        <path
+          d="M32 32H49M32 32L23.5 46.72M32 32L23.5 17.28"
+          opacity="0.55"
+        />
+        <g stroke-width="1.5" opacity="0.75">
+          <circle cx="56" cy="32" r="2.25" />
+          <circle cx="49" cy="49" r="2.25" />
+          <circle cx="32" cy="56" r="2.25" />
+          <circle cx="15" cy="49" r="2.25" />
+          <circle cx="8" cy="32" r="2.25" />
+          <circle cx="15" cy="15" r="2.25" />
+          <circle cx="32" cy="8" r="2.25" />
+          <circle cx="49" cy="15" r="2.25" />
+        </g>
+        <circle class="vd-loader__hub" cx="32" cy="32" r="5.5" />
+      </svg>
+      <span class="vd-loader__message" id="vd-loading-msg">Caricamento</span>
     </div>
 
     <!-- Script messaggi rotanti — inline per partire subito, prima di home.js -->
@@ -168,10 +86,10 @@
         window._vdMsgInterval = setInterval(() => {
           idx = (idx + 1) % msgs.length;
           if (el) {
-            el.style.opacity = "0";
+            el.classList.add("vd-loader__message--changing");
             setTimeout(() => {
               el.textContent = msgs[idx];
-              el.style.opacity = "1";
+              el.classList.remove("vd-loader__message--changing");
             }, 150);
           }
         }, 2500);

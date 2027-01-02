@@ -1,0 +1,6 @@
+/* I pulsanti di servizio sopra l'intestazione */
+vd-sync-button,
+vd-tmdb-check-button {
+  display: block;
+  margin-bottom: var(--vd-space-3);
+}

@@ -1,0 +1,58 @@
+/* Schermata di caricamento con la bobina */
+.vd-loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vd-z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vd-space-5);
+  padding: var(--vd-space-4);
+  background-color: var(--vd-color-bg);
+  transition: opacity var(--vd-duration-slow) ease;
+}
+
+.vd-loader--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vd-loader__reel {
+  width: 4rem;
+  height: 4rem;
+  fill: none;
+  stroke: var(--vd-color-gold);
+  stroke-width: 2;
+  animation: vd-loader-spin 1.6s linear infinite;
+}
+
+.vd-loader__hub {
+  fill: var(--vd-color-gold);
+}
+
+.vd-loader__message {
+  font-family: var(--vd-font-mono);
+  font-size: var(--vd-text-sm);
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--vd-color-gold-soft);
+  transition: opacity var(--vd-duration-fast) ease;
+}
+
+.vd-loader__message--changing {
+  opacity: 0;
+}
+
+@keyframes vd-loader-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-loader__reel {
+    animation: none;
+  }
+}

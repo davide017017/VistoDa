@@ -1,0 +1,111 @@
+/* Pulsante di servizio. Lo stato è in data-state: loading, success, error */
+.vd-tool {
+  position: relative;
+  display: flex;
+  border: 1px dashed var(--vd-color-border);
+  border-radius: var(--vd-radius-sm);
+  font-family: var(--vd-font-mono);
+  font-size: var(--vd-text-xs);
+  color: var(--vd-color-text-muted);
+  transition:
+    color var(--vd-duration-fast) ease,
+    border-color var(--vd-duration-fast) ease;
+}
+
+.vd-tool:hover,
+.vd-tool[data-state] {
+  border-style: solid;
+  border-color: var(--vd-color-gold);
+  color: var(--vd-color-gold-text);
+}
+
+.vd-tool[data-state="success"] {
+  box-shadow: var(--vd-shadow-glow);
+}
+
+.vd-tool[data-state="error"] {
+  border-color: var(--vd-color-danger);
+  color: var(--vd-color-danger-text);
+}
+
+.vd-tool__button,
+.vd-tool__abort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vd-space-2);
+  min-height: 2rem;
+  padding: 0 var(--vd-space-2);
+  border: 0;
+  color: inherit;
+  background: none;
+}
+
+.vd-tool__button {
+  flex: 1;
+  min-width: 0;
+}
+
+.vd-tool__button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.vd-tool__abort {
+  width: var(--vd-touch);
+  border-left: 1px solid var(--vd-color-border);
+  color: var(--vd-color-danger-text);
+}
+
+/* Area di tocco di 44px */
+.vd-tool__button::after,
+.vd-tool__abort::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.vd-tool__badge {
+  position: absolute;
+  top: -0.6rem;
+  left: var(--vd-space-2);
+  padding-inline: var(--vd-space-1);
+  line-height: 1;
+  text-transform: uppercase;
+  background-color: var(--vd-color-bg);
+}
+
+.vd-tool__percent {
+  color: var(--vd-color-highlight);
+}
+
+.vd-tool__percent:empty {
+  display: none;
+}
+
+/* Avanzamento: la larghezza arriva dal JavaScript */
+.vd-tool__bar {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: var(--vd-tool-progress, 0%);
+  height: 3px;
+  border-radius: var(--vd-radius-sm);
+  background-color: var(--vd-color-highlight);
+  transition: width var(--vd-duration-fast) ease;
+}
+
+.vd-tool--spin[data-state="loading"] .vd-icon {
+  animation: vd-tool-spin 1s linear infinite;
+}
+
+@keyframes vd-tool-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-tool--spin[data-state="loading"] .vd-icon {
+    animation: none;
+  }
+}
