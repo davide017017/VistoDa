@@ -1,11 +1,39 @@
+/* Intestazione della home, a righe come una tenda del cinema */
+.vd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vd-space-2);
+  margin-bottom: var(--vd-space-4);
+  padding: var(--vd-space-2);
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-md);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--vd-color-surface) 0 20px,
+    var(--vd-color-surface-raised) 20px 40px
+  );
+}
+
+.vd-header__logo {
+  flex-shrink: 0;
+  width: auto;
+  height: 45px;
+}
+
 /* Nome utente: apre il profilo */
 .vd-header__nick {
-  padding: 0;
+  min-width: 0;
+  min-height: var(--vd-touch);
+  padding: 0 var(--vd-space-1);
+  overflow: hidden;
   border: 0;
-  font: inherit;
+  font-size: var(--vd-text-lg);
+  font-weight: var(--vd-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--vd-color-gold-text);
   background: none;
-  cursor: pointer;
   transition: opacity var(--vd-duration-fast) ease;
 }
 

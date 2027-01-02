@@ -1,0 +1,35 @@
+/* Disposizione di filtri, ricerca e ordinamenti */
+.vd-filters {
+  display: grid;
+  gap: var(--vd-space-3);
+  margin-block: var(--vd-space-3);
+}
+
+.vd-filters__row {
+  display: flex;
+  gap: var(--vd-space-1);
+}
+
+.vd-filters__sorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vd-space-3);
+}
+
+.vd-filters__sort-group {
+  display: flex;
+  gap: var(--vd-space-1);
+}
+
+/* Sui telefoni più stretti i nomi dei filtri contano più delle icone */
+@media (max-width: 22.4375rem) {
+  .vd-filters__row .vd-pill:not(.vd-pill--icon) .vd-icon {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .vd-filters__row {
+    gap: var(--vd-space-2);
+  }
+}

@@ -30,6 +30,11 @@
   width: 100%;
 }
 
+.vd-button--small {
+  flex-shrink: 0;
+  font-size: var(--vd-text-sm);
+}
+
 .vd-button--icon {
   flex-shrink: 0;
   width: var(--vd-touch);

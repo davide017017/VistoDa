@@ -44,3 +44,22 @@
   background-color: var(--vd-color-gold);
   box-shadow: var(--vd-shadow-glow);
 }
+
+.vd-pill--icon {
+  flex: 0 0 auto;
+  width: 2rem;
+  padding: 0;
+}
+
+.vd-pill--icon::after {
+  inset-inline: -2px;
+}
+
+.vd-pill__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vd-pill .vd-icon {
+  font-size: var(--vd-text-sm);
+}
