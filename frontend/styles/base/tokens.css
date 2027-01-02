@@ -33,7 +33,7 @@
   --vd-font-sans:
     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
     Arial, sans-serif;
-  --vd-font-mono: "JetBrains Mono", "Fira Mono", "Courier New", monospace;
+  --vd-font-mono: monospace;
   --vd-text-xs: 0.75rem;
   --vd-text-sm: 0.875rem;
   --vd-text-md: 1rem;

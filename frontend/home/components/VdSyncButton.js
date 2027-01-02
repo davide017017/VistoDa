@@ -23,7 +23,7 @@ class VdSyncButton extends HTMLElement {
         border: none;
         cursor: pointer;
         font-size: 0.75rem;
-        font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+        font-family: 'Fira Mono', 'Courier New', monospace;
         letter-spacing: 0.04em;
         color: #4a4a4a;
         transition: color 0.3s ease;
@@ -116,7 +116,7 @@ class VdSyncButton extends HTMLElement {
         top: -7px;
         left: 10px;
         font-size: 0.58rem;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: monospace;
         letter-spacing: 0.08em;
         color: #3a3a3a;
         background: #111;

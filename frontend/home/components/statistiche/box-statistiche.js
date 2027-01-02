@@ -75,7 +75,7 @@ class BoxStatistiche extends HTMLElement {
           font-size: 0.7rem;
           font-weight: 700;
           color: #8c7a5b;
-          font-family: 'JetBrains Mono', monospace;
+          font-family: monospace;
           text-align: right;
         }
 

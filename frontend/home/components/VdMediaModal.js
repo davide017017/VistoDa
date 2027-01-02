@@ -33,7 +33,7 @@ class VdMediaModal extends HTMLElement {
         }
         #mediaModal .modal-title {
           font-size: 0.92rem;
-          font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+          font-family: 'Fira Mono', monospace;
           letter-spacing: 0.14em;
           text-transform: uppercase;
           color: #8c7a5b;

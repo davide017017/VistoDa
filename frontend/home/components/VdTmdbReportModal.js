@@ -47,14 +47,14 @@ class VdTmdbReportModal extends HTMLElement {
 #vdTmdbReport .vd-tr-count {
   font-size:0.9rem;
   color:#555;
-  font-family:'JetBrains Mono', monospace;
+  font-family:monospace;
 }
 
 #vdTmdbReport .vd-tr-pct {
   font-size:1.6rem;
   font-weight:700;
   color:#8c7a5b;
-  font-family:'JetBrains Mono', monospace;
+  font-family:monospace;
   letter-spacing:0.04em;
 }
 
@@ -118,7 +118,7 @@ class VdTmdbReportModal extends HTMLElement {
           border-radius: 20px;
           padding: 1px 7px;
           flex-shrink: 0;
-          font-family: 'JetBrains Mono', monospace;
+          font-family: monospace;
         }
 
         #vdTmdbReport .vd-tr-empty {
@@ -153,7 +153,7 @@ class VdTmdbReportModal extends HTMLElement {
             <div class="modal-header border-0 d-flex justify-content-between align-items-center">
               <span id="vd-tr-header"
                     style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.12em;
-                           color:#444; font-family:'JetBrains Mono',monospace;">
+                           color:#444; font-family:monospace;">
                 TMDB Check
               </span>
               <button type="button"

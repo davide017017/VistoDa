@@ -41,7 +41,7 @@ class VdInfoModal extends HTMLElement {
         #infoModal .vd-info-meta {
           font-size: 0.68rem;
           color: #8c7a5b;
-          font-family: 'JetBrains Mono', monospace;
+          font-family: monospace;
           letter-spacing: 0.04em;
           margin-bottom: 8px;
         }
@@ -100,7 +100,7 @@ class VdInfoModal extends HTMLElement {
             <div class="modal-header border-0 d-flex justify-content-between align-items-center">
               <span id="vd-info-header-title"
                     style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.12em; color:#444;
-                           font-family:'JetBrains Mono',monospace; max-width:320px;
+                           font-family:monospace; max-width:320px;
                            overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
               </span>
               <button type="button"

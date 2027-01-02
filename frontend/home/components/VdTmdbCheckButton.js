@@ -51,7 +51,7 @@ class VdTmdbCheckButton extends HTMLElement {
         border: none;
         cursor: pointer;
         font-size: 0.75rem;
-        font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+        font-family: 'Fira Mono', 'Courier New', monospace;
         letter-spacing: 0.04em;
         color: #5c5c5c;
         transition: color 0.3s ease;
