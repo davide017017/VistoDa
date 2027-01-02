@@ -1,0 +1,26 @@
+.vd-splash {
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: center;
+  animation: vd-splash-in calc(2 * var(--vd-duration-slow)) ease 0.1s both;
+}
+
+.vd-splash__title {
+  margin-bottom: var(--vd-space-2);
+  font-size: var(--vd-text-xl);
+  font-weight: var(--vd-weight-medium);
+  letter-spacing: 0.125rem;
+}
+
+.vd-splash__tagline {
+  font-size: var(--vd-text-sm);
+  color: var(--vd-color-text-muted);
+}
+
+@keyframes vd-splash-in {
+  from {
+    opacity: 0;
+  }
+}
