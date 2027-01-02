@@ -78,7 +78,9 @@ class VdTmdbCheckButton extends HTMLElement {
       }
 
       const notFound = [];
-      for (const [i, { title, type }] of media.entries()) {
+      const toCheck = [];
+      let errors = 0;
+      for (const [i, item] of media.entries()) {
         if (this._aborted) {
           const text = `Interrotto — ${i} / ${media.length}`;
           finish("error", "slash-circle", text, 3000);
@@ -87,14 +89,26 @@ class VdTmdbCheckButton extends HTMLElement {
 
         this._setProgress(Math.round(((i + 1) / media.length) * 100));
         this._setLabel(`Controllo ${i + 1} / ${media.length}...`);
-        if (!(await fetchTmdbInfo({ title, type }))) {
-          notFound.push({ title, type });
+        try {
+          const info = await fetchTmdbInfo(item);
+          if (!info) notFound.push(item);
+          else if (info.doubts.length) {
+            toCheck.push({ ...item, doubts: info.doubts });
+          }
+        } catch {
+          errors++;
         }
       }
 
-      const found = media.length - notFound.length;
-      this.querySelector("vd-tmdb-report-modal").show({ found, notFound });
-      finish("success", "check2", `Check OK — ${found} / ${media.length}`, 4000);
+      const found = media.length - notFound.length - errors;
+      const report = { found, notFound, toCheck, errors };
+      this.querySelector("vd-tmdb-report-modal").show(report);
+      if (errors) {
+        finish("error", "x", `TMDB non ha risposto per ${errors} titoli`, 4000);
+      } else {
+        const text = `Check OK — ${found} / ${media.length}`;
+        finish("success", "check2", text, 4000);
+      }
     } catch (err) {
       finish("error", "x", "Errore: " + err.message, 3000);
     }
