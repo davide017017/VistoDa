@@ -1,3 +1,5 @@
+import { icon } from "../../shared/icon.js";
+
 class VdCreateButton extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
@@ -11,9 +13,9 @@ class VdCreateButton extends HTMLElement {
       padding:0.55rem;
       border-radius:10px;
     ">
-    <i class="bi bi-plus-circle"></i>
+    ${icon("plus-circle")}
     Aggiungi
-    <i class="bi bi-ticket-perforated"></i>
+    ${icon("ticket-perforated")}
   </button>
 </div>
     `;

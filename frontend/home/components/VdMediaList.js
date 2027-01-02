@@ -1,3 +1,4 @@
+import { icon } from "../../shared/icon.js";
 import { escapeHtml } from "../../shared/escapeHtml.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
 import { STATUS_LABELS } from "../../shared/labels.js";
@@ -138,7 +139,7 @@ class VdMediaList extends HTMLElement {
       : "";
 
     const tmdbPart = `
-      <i class="bi bi-camera-video" style="font-size:0.6rem; color:#01b4e4; flex-shrink:0;"></i>
+      ${icon("camera-video", 'style="font-size:0.6rem; color:#01b4e4; flex-shrink:0;"')}
       <span style="color:#7ab8d4; font-size:0.72rem;">${escapeHtml(tmdbRating)}</span>
     `;
 
@@ -187,7 +188,7 @@ class VdMediaList extends HTMLElement {
           onmouseover="this.style.background='#8c7a5b'; this.style.color='#111';"
           onmouseout="this.style.background='transparent'; this.style.color='#8c7a5b';"
         >
-          <i class="bi bi-arrow-repeat"></i>
+          ${icon("arrow-repeat")}
         </button>
       </span>
     `;
@@ -198,7 +199,7 @@ class VdMediaList extends HTMLElement {
         e.stopPropagation();
         const btn = e.currentTarget;
         btn.style.pointerEvents = "none";
-        btn.innerHTML = `<i class="bi bi-hourglass-split" style="font-size:0.5rem;"></i>`;
+        btn.innerHTML = icon("hourglass-split", 'style="font-size:0.5rem;"');
 
         try {
           await updateMedia(mediaId, { year: tmdbYear });
@@ -218,7 +219,7 @@ class VdMediaList extends HTMLElement {
           );
         } catch (err) {
           btn.style.pointerEvents = "auto";
-          btn.innerHTML = `<i class="bi bi-arrow-repeat"></i>`;
+          btn.innerHTML = icon("arrow-repeat");
           this.dispatchEvent(
             new CustomEvent("save-error", {
               detail: { error: err },
@@ -314,16 +315,16 @@ class VdMediaList extends HTMLElement {
     container.innerHTML = "";
 
     const typeIcon = {
-      film: "bi-film",
-      serie: "bi-tv",
-      anime: "bi-play-circle",
-      standup: "bi-mic",
+      film: "film",
+      serie: "tv",
+      anime: "play-circle",
+      standup: "mic",
     };
 
     const statusIcon = {
-      completed: "bi-check",
-      watching: "bi-eye",
-      recommended: "bi-star",
+      completed: "check",
+      watching: "eye",
+      recommended: "star",
     };
 
     if (!sorted.length) {
@@ -363,7 +364,7 @@ class VdMediaList extends HTMLElement {
             display:flex; align-items:center; justify-content:center;
             color:#333; font-size:0.75rem;
           ">
-            <i class="bi ${typeIcon[item.type] || "bi-grid"}"></i>
+            ${icon(typeIcon[item.type] || "grid")}
           </div>
           <img
             class="vd-poster-img"
@@ -385,14 +386,14 @@ class VdMediaList extends HTMLElement {
               <span class="vd-rating-wrap" style="display:inline-flex; align-items:center; gap:0.3rem;">
                 ${item.rating ? `<span>⭐ ${escapeHtml(item.rating)}</span><span style="color:#333;">·</span>` : ""}
               </span>
-              <span><i class="bi ${typeIcon[item.type] || "bi-grid"}"></i> ${escapeHtml(item.type)}</span>
+              <span>${icon(typeIcon[item.type] || "grid")} ${escapeHtml(item.type)}</span>
               ${item.year ? `<span style="color:#333;">|</span><span class="vd-static-year">${escapeHtml(item.year)}</span>` : ""}
               <span class="vd-year-wrap" style="display:inline-flex; align-items:center; gap:0.3rem;"></span>
             </span>
             <!-- RIGA 2: status + visto il -->
             <span style="color:#888; font-size:0.72rem; display:flex; align-items:center; gap:0.35rem;">
-              <span><i class="bi ${statusIcon[item.status] || "bi-circle"}"></i> <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span></span>
-              ${item.visto_il ? `<span style="color:#333;">|</span><i class="bi bi-eye-fill" style="color:#5a8a5a; font-size:0.6rem;"></i><span style="color:#5a8a5a; font-size:0.7rem;">${escapeHtml(this._formatVistoIl(item.visto_il))}</span>` : ""}
+              <span>${icon(statusIcon[item.status] || "circle")} <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span></span>
+              ${item.visto_il ? `<span style="color:#333;">|</span>${icon("eye-fill", 'style="color:#5a8a5a; font-size:0.6rem;"')}<span style="color:#5a8a5a; font-size:0.7rem;">${escapeHtml(this._formatVistoIl(item.visto_il))}</span>` : ""}
             </span>
           </small>
         </div>
@@ -403,7 +404,7 @@ class VdMediaList extends HTMLElement {
             style="cursor:pointer; font-size:1.1rem; color:#6c757d; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:0.2s;"
             onmouseover="this.style.background='#6c757d'; this.style.color='#fff';"
             onmouseout="this.style.background='transparent'; this.style.color='#6c757d';">
-            <i class="bi bi-info-circle"></i>
+            ${icon("info-circle")}
           </div>
           <div class="delete-btn"
             data-id="${item.id}" data-title="${escapeHtml(item.title)}"
@@ -411,7 +412,7 @@ class VdMediaList extends HTMLElement {
             style="cursor:pointer; font-size:1.1rem; color:#dc3545; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:0.2s;"
             onmouseover="this.style.background='#dc3545'; this.style.color='#fff';"
             onmouseout="this.style.background='transparent'; this.style.color='#dc3545';">
-            <i class="bi bi-trash"></i>
+            ${icon("trash")}
           </div>
         </div>
       `;

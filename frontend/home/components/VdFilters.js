@@ -1,3 +1,5 @@
+import { icon } from "../../shared/icon.js";
+
 class VdFilters extends HTMLElement {
   // ─── VARIABILI DIMENSIONI PILL ────────────────────────────
   static PILL = {
@@ -32,25 +34,24 @@ class VdFilters extends HTMLElement {
 
         <!-- FILTRO TIPO — full width, pill uguali -->
         <div id="typeFilters" class="d-flex w-100" style="gap:6px;">
-          ${this.renderPillLarge("all", "", "bi-grid")}
-          ${this.renderPillLarge("film", "Film", "bi-film")}
-          ${this.renderPillLarge("serie", "Serie", "bi-tv")}
-          ${this.renderPillLarge("anime", "Anime", "bi-play-circle")}
-          ${this.renderPillLarge("standup", "Stand-up", "bi-mic")}
+          ${this.renderPillLarge("all", "", "grid", "Tutti i tipi")}
+          ${this.renderPillLarge("film", "Film", "film")}
+          ${this.renderPillLarge("serie", "Serie", "tv")}
+          ${this.renderPillLarge("anime", "Anime", "play-circle")}
+          ${this.renderPillLarge("standup", "Stand-up", "mic")}
         </div>
 
         <!-- FILTRO STATO — full width, pill uguali -->
         <div id="statusFilters" class="d-flex w-100" style="gap:6px;">
-          ${this.renderPillLarge("all", "", "bi-grid")}
-          ${this.renderPillLarge("completed", "Visti", "bi-check")}
-          ${this.renderPillLarge("watching", "In corso", "bi-eye")}
-          ${this.renderPillLarge("recommended", "Consigliati", "bi-star")}
+          ${this.renderPillLarge("all", "", "grid", "Tutti gli stati")}
+          ${this.renderPillLarge("completed", "Visti", "check")}
+          ${this.renderPillLarge("watching", "In corso", "eye")}
+          ${this.renderPillLarge("recommended", "Consigliati", "star")}
         </div>
 
         <!-- SEARCH BAR -->
         <div class="position-relative mb-1">
-          <i class="bi bi-search position-absolute"
-            style="left:0.75rem; top:50%; transform:translateY(-50%); color:#555; font-size:0.85rem;"></i>
+          ${icon("search", 'style="position:absolute; left:0.75rem; top:50%; transform:translateY(-50%); color:#555; font-size:0.85rem;"')}
           <input
             id="searchInput"
             type="text"
@@ -58,90 +59,90 @@ class VdFilters extends HTMLElement {
             class="form-control"
             style="background:#141414; border:1px solid #2a2a2a; color:#ccc; border-radius:999px; padding-left:2.2rem; padding-right:2.2rem; font-size:0.85rem;"
           />
-          <i class="bi bi-x position-absolute" id="searchClear"
-            style="right:0.75rem; top:50%; transform:translateY(-50%); color:#555; font-size:2rem; cursor:pointer; display:none; transition:color 0.2s;"
+          <button type="button" id="searchClear" aria-label="Cancella ricerca"
+            style="position:absolute; padding:0; border:0; background:none; line-height:1; right:0.75rem; top:50%; transform:translateY(-50%); color:#555; font-size:2rem; cursor:pointer; display:none; transition:color 0.2s;"
             onmouseover="this.style.color='#ccc'"
             onmouseout="this.style.color='#555'"
-          ></i>
+          >${icon("x")}</button>
         </div>
 
         <!-- SORT BUTTONS -->
         <div class="d-flex align-items-center" style="gap:${P.gap}; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; padding-bottom:2px;">
 
           <!-- Default -->
-          <button type="button" class="sort-btn" data-sort="default" data-color="${C.default}"
+          <button type="button" class="sort-btn" data-sort="default" aria-label="Ordine predefinito" data-color="${C.default}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; width:${P.widthDefault}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-clock" style="font-size:${P.sortIconSize};"></i>
+            ${icon("clock", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
           <span style="width:1px; height:14px; background:#2a2a2a; margin:0 0.2rem; flex-shrink:0;"></span>
 
           <!-- Rating nostro -->
-          <button type="button" class="sort-btn" data-sort="rating_desc" data-color="${C.rating}"
+          <button type="button" class="sort-btn" data-sort="rating_desc" aria-label="Voto, dal più alto" data-color="${C.rating}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-star" style="font-size:${P.sortIconSize}; color:${C.rating};"></i>
-            <i class="bi bi-arrow-down" style="font-size:${P.sortIconSize};"></i>
+            ${icon("star", `style="font-size:${P.sortIconSize}; color:${C.rating};"`)}
+            ${icon("arrow-down", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
-          <button type="button" class="sort-btn" data-sort="rating_asc" data-color="${C.rating}"
+          <button type="button" class="sort-btn" data-sort="rating_asc" aria-label="Voto, dal più basso" data-color="${C.rating}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-star" style="font-size:${P.sortIconSize}; color:${C.rating};"></i>
-            <i class="bi bi-arrow-up" style="font-size:${P.sortIconSize};"></i>
+            ${icon("star", `style="font-size:${P.sortIconSize}; color:${C.rating};"`)}
+            ${icon("arrow-up", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
           <!-- Rating TMDB -->
-          <button type="button" class="sort-btn" data-sort="tmdb_rating_desc" data-color="${C.tmdb}"
+          <button type="button" class="sort-btn" data-sort="tmdb_rating_desc" aria-label="Voto TMDB, dal più alto" data-color="${C.tmdb}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.15rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
             <span class="sort-btn-label" style="display:inline-flex; align-items:center; gap:0.15rem;">
-              <i class="bi bi-camera-video" style="font-size:${P.sortIconSize}; color:${C.tmdb}; flex-shrink:0;"></i>
-              <i class="bi bi-arrow-down" style="font-size:${P.sortIconSize};"></i>
+              ${icon("camera-video", `style="font-size:${P.sortIconSize}; color:${C.tmdb}; flex-shrink:0;"`)}
+              ${icon("arrow-down", `style="font-size:${P.sortIconSize};"`)}
             </span>
           </button>
 
-          <button type="button" class="sort-btn" data-sort="tmdb_rating_asc" data-color="${C.tmdb}"
+          <button type="button" class="sort-btn" data-sort="tmdb_rating_asc" aria-label="Voto TMDB, dal più basso" data-color="${C.tmdb}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.15rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
             <span class="sort-btn-label" style="display:inline-flex; align-items:center; gap:0.15rem;">
-              <i class="bi bi-camera-video" style="font-size:${P.sortIconSize}; color:${C.tmdb}; flex-shrink:0;"></i>
-              <i class="bi bi-arrow-up" style="font-size:${P.sortIconSize};"></i>
+              ${icon("camera-video", `style="font-size:${P.sortIconSize}; color:${C.tmdb}; flex-shrink:0;"`)}
+              ${icon("arrow-up", `style="font-size:${P.sortIconSize};"`)}
             </span>
           </button>
 
           <span style="width:1px; height:14px; background:#2a2a2a; margin:0 0.2rem; flex-shrink:0;"></span>
 
           <!-- Visto il -->
-          <button type="button" class="sort-btn" data-sort="visto_il_desc" data-color="${C.visto}"
+          <button type="button" class="sort-btn" data-sort="visto_il_desc" aria-label="Visto il, dal più recente" data-color="${C.visto}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-eye-fill" style="font-size:${P.sortIconSize}; color:${C.visto};"></i>
-            <i class="bi bi-arrow-down" style="font-size:${P.sortIconSize};"></i>
+            ${icon("eye-fill", `style="font-size:${P.sortIconSize}; color:${C.visto};"`)}
+            ${icon("arrow-down", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
-          <button type="button" class="sort-btn" data-sort="visto_il_asc" data-color="${C.visto}"
+          <button type="button" class="sort-btn" data-sort="visto_il_asc" aria-label="Visto il, dal meno recente" data-color="${C.visto}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-eye-fill" style="font-size:${P.sortIconSize}; color:${C.visto};"></i>
-            <i class="bi bi-arrow-up" style="font-size:${P.sortIconSize};"></i>
+            ${icon("eye-fill", `style="font-size:${P.sortIconSize}; color:${C.visto};"`)}
+            ${icon("arrow-up", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
           <span style="width:1px; height:14px; background:#2a2a2a; margin:0 0.2rem; flex-shrink:0;"></span>
 
           <!-- Anno -->
-          <button type="button" class="sort-btn" data-sort="year_desc" data-color="${C.year}"
+          <button type="button" class="sort-btn" data-sort="year_desc" aria-label="Anno, dal più recente" data-color="${C.year}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-calendar" style="font-size:${P.sortIconSize}; color:${C.year};"></i>
-            <i class="bi bi-arrow-down" style="font-size:${P.sortIconSize};"></i>
+            ${icon("calendar", `style="font-size:${P.sortIconSize}; color:${C.year};"`)}
+            ${icon("arrow-down", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
-          <button type="button" class="sort-btn" data-sort="year_asc" data-color="${C.year}"
+          <button type="button" class="sort-btn" data-sort="year_asc" aria-label="Anno, dal meno recente" data-color="${C.year}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-calendar" style="font-size:${P.sortIconSize}; color:${C.year};"></i>
-            <i class="bi bi-arrow-up" style="font-size:${P.sortIconSize};"></i>
+            ${icon("calendar", `style="font-size:${P.sortIconSize}; color:${C.year};"`)}
+            ${icon("arrow-up", `style="font-size:${P.sortIconSize};"`)}
           </button>
 
           <span style="width:1px; height:14px; background:#2a2a2a; margin:0 0.2rem; flex-shrink:0;"></span>
 
           <!-- Mismatch -->
-          <button type="button" class="sort-btn" data-sort="year_mismatch" data-color="${C.mismatch}"
+          <button type="button" class="sort-btn" data-sort="year_mismatch" aria-label="Anno diverso da TMDB" data-color="${C.mismatch}"
             style="display:flex; align-items:center; justify-content:center; flex-shrink:0; gap:0.1rem; background:#141414; border:1px solid #2a2a2a; color:#aaa; border-radius:999px; padding:${P.paddingSort}; height:${P.height}; font-size:${P.sortIconSize}; cursor:pointer; transition:all 0.2s ease;">
-            <i class="bi bi-exclamation-triangle" style="font-size:${P.sortIconSize}; color:${C.mismatch};"></i>
+            ${icon("exclamation-triangle", `style="font-size:${P.sortIconSize}; color:${C.mismatch};"`)}
           </button>
 
         </div>
@@ -225,34 +226,35 @@ class VdFilters extends HTMLElement {
       if (loading) {
         btn.style.pointerEvents = "none";
         if (label)
-          label.innerHTML = `<i class="bi bi-hourglass-split" style="font-size:${P.sortIconSize}; color:${C.tmdb};"></i>`;
+          label.innerHTML = icon("hourglass-split", `style="font-size:${P.sortIconSize}; color:${C.tmdb};"`);
       } else {
         btn.style.pointerEvents = "auto";
         const arrow =
-          sort === "tmdb_rating_desc" ? "bi-arrow-down" : "bi-arrow-up";
+          sort === "tmdb_rating_desc" ? "arrow-down" : "arrow-up";
         if (label)
           label.innerHTML = `
-          <i class="bi bi-camera-video" style="font-size:${P.sortIconSize}; color:${C.tmdb}; flex-shrink:0;"></i>
-          <i class="bi ${arrow}" style="font-size:${P.sortIconSize};"></i>
+          ${icon("camera-video", `style="font-size:${P.sortIconSize}; color:${C.tmdb}; flex-shrink:0;"`)}
+          ${icon(arrow, `style="font-size:${P.sortIconSize};"`)}
         `;
       }
     });
   }
 
   // Pill grande per tipo/stato — flex:1 per occupare tutta la larghezza
-  renderPillLarge(value, label, icon) {
+  renderPillLarge(value, label, iconName, ariaLabel = "") {
     const P = VdFilters.PILL;
     const isIconOnly = !label;
     return `
       <button type="button"
               class="pill-btn btn d-flex align-items-center justify-content-center rounded-pill"
               data-value="${value}"
+              ${ariaLabel ? `aria-label="${ariaLabel}"` : ""}
               style="${isIconOnly ? `flex:0 0 ${P.heightLarge}; width:${P.heightLarge};` : "flex:1; min-width:0;"}
                      border:1px solid #2a2a2a; background:#141414; color:#aaa;
                      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
                      transition:all 0.25s ease; font-size:${P.fontSizeLarge};
                      padding:0.3rem 0.4rem; height:${P.heightLarge};">
-        <i class="bi ${icon}" style="font-size:${P.iconSizeLarge}; flex-shrink:0;"></i>
+        ${icon(iconName, `style="font-size:${P.iconSizeLarge}; flex-shrink:0;"`)}
         ${label ? `<span style="margin-left:0.4rem; overflow:hidden; text-overflow:ellipsis;">${label}</span>` : ""}
       </button>
     `;

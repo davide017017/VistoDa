@@ -1,3 +1,4 @@
+import { icon } from "../../shared/icon.js";
 import { STATUS_LABELS } from "../../shared/labels.js";
 
 class VdMediaModal extends HTMLElement {
@@ -123,7 +124,7 @@ class VdMediaModal extends HTMLElement {
           white-space: nowrap; transition: all 0.2s ease;
           display: flex; align-items: center; gap: 5px; flex: 1; justify-content: center;
         }
-        #mediaModal .pill-btn i { font-size: 0.75rem; }
+        #mediaModal .pill-btn .vd-icon { font-size: 0.75rem; }
         #mediaModal .pill-btn:hover { border-color: #444; color: #bbb; }
         #mediaModal .pill-btn.active {
           background: #8c7a5b; color: #0f0f0f; border-color: #8c7a5b;
@@ -232,19 +233,19 @@ class VdMediaModal extends HTMLElement {
                 <div class="vd-field">
                   <label class="vd-label">Tipo</label>
                   <div id="mediaTypePills" class="pill-row">
-                    ${this.renderPill("film", "Film", "bi-film")}
-                    ${this.renderPill("serie", "Serie", "bi-tv")}
-                    ${this.renderPill("anime", "Anime", "bi-play-circle")}
-                    ${this.renderPill("standup", "Stand-up", "bi-mic")}
+                    ${this.renderPill("film", "Film", "film")}
+                    ${this.renderPill("serie", "Serie", "tv")}
+                    ${this.renderPill("anime", "Anime", "play-circle")}
+                    ${this.renderPill("standup", "Stand-up", "mic")}
                   </div>
                 </div>
 
                 <div class="vd-field mb-0">
                   <label class="vd-label">Stato</label>
                   <div id="mediaStatusPills" class="pill-row">
-                    ${this.renderPill("completed", STATUS_LABELS.completed, "bi-check")}
-                    ${this.renderPill("watching", STATUS_LABELS.watching, "bi-eye")}
-                    ${this.renderPill("recommended", STATUS_LABELS.recommended, "bi-star")}
+                    ${this.renderPill("completed", STATUS_LABELS.completed, "check")}
+                    ${this.renderPill("watching", STATUS_LABELS.watching, "eye")}
+                    ${this.renderPill("recommended", STATUS_LABELS.recommended, "star")}
                   </div>
                 </div>
               </div>
@@ -254,7 +255,7 @@ class VdMediaModal extends HTMLElement {
                 <div class="section-label section-label-opt">Facoltativi</div>
 
                 <div class="vd-field-muted">
-                  <label class="vd-label-muted"><i class="bi bi-star-fill" style="color:#e8943a; margin-right:5px; font-size:0.6rem;"></i>Rating <span style="color:#2a2a2a;font-size:0.57rem;text-transform:none;letter-spacing:0;">(1–10)</span></label>
+                  <label class="vd-label-muted">${icon("star-fill", 'style="color:#e8943a; margin-right:5px; font-size:0.6rem;"')}Rating <span style="color:#2a2a2a;font-size:0.57rem;text-transform:none;letter-spacing:0;">(1–10)</span></label>
                   <div class="vd-counter">
                     <button id="mediaRatingMinus" class="btn-counter">−</button>
                     <input id="mediaRating" type="number" step="0.1" min="1" max="10" class="form-control-muted" placeholder="–" />
@@ -264,7 +265,7 @@ class VdMediaModal extends HTMLElement {
 
                 <!-- Visto il — 3 colonne con +/- per ognuna -->
                 <div class="vd-field-muted">
-                  <label class="vd-label-muted"><i class="bi bi-eye-fill" style="color:#5a8a5a; margin-right:5px; font-size:0.6rem;"></i>Visto il</label>
+                  <label class="vd-label-muted">${icon("eye-fill", 'style="color:#5a8a5a; margin-right:5px; font-size:0.6rem;"')}Visto il</label>
                   <div class="visto-grid">
                     <div class="visto-col">
                       <div class="visto-col-label">Giorno</div>
@@ -334,8 +335,8 @@ class VdMediaModal extends HTMLElement {
     this.initLogic();
   }
 
-  renderPill(value, label, icon) {
-    return `<button type="button" class="pill-btn" data-value="${value}"><i class="bi ${icon}"></i><span>${label}</span></button>`;
+  renderPill(value, label, iconName) {
+    return `<button type="button" class="pill-btn" data-value="${value}">${icon(iconName)}<span>${label}</span></button>`;
   }
 
   initLogic() {

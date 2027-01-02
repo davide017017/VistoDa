@@ -1,3 +1,4 @@
+import { icon } from "../../shared/icon.js";
 import { escapeHtml } from "../../shared/escapeHtml.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
 
@@ -159,7 +160,7 @@ class VdInfoModal extends HTMLElement {
       body.innerHTML = `
         <div class="d-flex flex-column align-items-center justify-content-center py-4"
              style="min-height:100px;">
-          <i class="bi bi-search" style="font-size:1.4rem; color:#252525;"></i>
+          ${icon("search", 'style="font-size:1.4rem; color:#252525;"')}
           <p style="color:#444; font-size:0.68rem; margin-top:0.65rem; margin-bottom:0;
                     text-transform:uppercase; letter-spacing:0.08em;">
             Nessuna info disponibile
@@ -177,7 +178,7 @@ class VdInfoModal extends HTMLElement {
     const posterHtml = info.posterUrl
       ? `<img src="${escapeHtml(info.posterUrl)}" class="vd-poster" alt="${escapeHtml(info.title)}">`
       : `<div class="vd-poster-placeholder">
-           <i class="bi bi-film" style="font-size:1.1rem;"></i>
+           ${icon("film", 'style="font-size:1.1rem;"')}
          </div>`;
 
     const overviewHtml = info.overview

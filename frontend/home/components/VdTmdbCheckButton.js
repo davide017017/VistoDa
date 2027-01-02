@@ -1,3 +1,4 @@
+import { icon, setIcon } from "../../shared/icon.js";
 import { fetchMedia } from "../services/mediaService.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
 
@@ -174,7 +175,7 @@ class VdTmdbCheckButton extends HTMLElement {
         color: #c0392b !important;
       }
 
-      .vd-abort-btn .vd-abort-icon {
+      .vd-abort-btn .vd-icon {
         font-size: 0.8rem;
         pointer-events: none;
       }
@@ -185,12 +186,12 @@ class VdTmdbCheckButton extends HTMLElement {
       <div class="vd-tmdb-wrap">
         <div class="vd-tmdb-inner">
           <button id="tmdbCheckBtn" class="vd-tmdb-btn">
-            <i class="bi bi-search vd-icon"></i>
+            ${icon("search")}
             <span class="vd-label">TMDB Check</span>
             <span class="vd-percent"></span>
           </button>
           <button id="tmdbAbortBtn" class="vd-abort-btn" title="Interrompi">
-            <i class="bi bi-x vd-abort-icon"></i>
+            ${icon("x")}
           </button>
           <div class="vd-progress-bar" id="vdProgressBar"></div>
         </div>
@@ -222,7 +223,7 @@ class VdTmdbCheckButton extends HTMLElement {
 
       btn.disabled = true;
       wrap.className = "vd-tmdb-wrap loading";
-      icon.className = "bi bi-search vd-icon";
+      setIcon(icon, "search");
       span.textContent = "Caricamento media...";
       percent.textContent = "";
       progressBar.style.width = "0%";
@@ -232,7 +233,7 @@ class VdTmdbCheckButton extends HTMLElement {
 
         if (!media.length) {
           wrap.className = "vd-tmdb-wrap error";
-          icon.className = "bi bi-x vd-icon";
+          setIcon(icon, "x");
           span.textContent = "Nessun media trovato";
           percent.textContent = "";
           progressBar.style.width = "0%";
@@ -246,7 +247,7 @@ class VdTmdbCheckButton extends HTMLElement {
         for (let i = 0; i < media.length; i++) {
           if (aborted) {
             wrap.className = "vd-tmdb-wrap error";
-            icon.className = "bi bi-slash-circle vd-icon";
+            setIcon(icon, "slash-circle");
             span.textContent = `Interrotto — ${i} / ${media.length}`;
             percent.textContent = "";
             progressBar.style.width = "0%";
@@ -273,7 +274,7 @@ class VdTmdbCheckButton extends HTMLElement {
         reportModal.show({ found: found.length, notFound });
 
         wrap.className = "vd-tmdb-wrap success";
-        icon.className = "bi bi-check2 vd-icon";
+        setIcon(icon, "check2");
         span.textContent = `Check OK — ${found.length} / ${media.length}`;
         percent.textContent = "";
         progressBar.style.width = "100%";
@@ -281,7 +282,7 @@ class VdTmdbCheckButton extends HTMLElement {
         setTimeout(() => reset(), 4000);
       } catch (err) {
         wrap.className = "vd-tmdb-wrap error";
-        icon.className = "bi bi-x vd-icon";
+        setIcon(icon, "x");
         span.textContent = "Errore: " + err.message;
         percent.textContent = "";
         progressBar.style.width = "0%";
@@ -291,7 +292,7 @@ class VdTmdbCheckButton extends HTMLElement {
       function reset() {
         aborted = false;
         wrap.className = "vd-tmdb-wrap";
-        icon.className = "bi bi-search vd-icon";
+        setIcon(icon, "search");
         span.textContent = "TMDB Check";
         btn.disabled = false;
         percent.textContent = "";

@@ -1,7 +1,9 @@
 /* Icona da assets/icons/icons.svg: segue corpo e colore del testo */
 .vd-icon {
+  display: inline-block;
   width: 1em;
   height: 1em;
   flex-shrink: 0;
+  vertical-align: -0.125em;
   fill: currentColor;
 }

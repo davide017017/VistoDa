@@ -1,6 +1,7 @@
 import { saveToken } from "../shared/auth.js";
 import { API_BASE_URL } from "../shared/config.js";
 import { timeoutSignal } from "../shared/api.js";
+import { setIcon } from "../shared/icon.js";
 
 function showToast(msg) {
   const toast = document.createElement("div");
@@ -37,12 +38,7 @@ passwordToggle.addEventListener("click", () => {
   const visible = passwordInput.type === "password";
   passwordInput.type = visible ? "text" : "password";
   passwordToggle.setAttribute("aria-pressed", visible);
-  passwordToggle
-    .querySelector("use")
-    .setAttribute(
-      "href",
-      `../assets/icons/icons.svg#${visible ? "eye-slash" : "eye"}`,
-    );
+  setIcon(passwordToggle.querySelector("svg"), visible ? "eye-slash" : "eye");
 });
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {

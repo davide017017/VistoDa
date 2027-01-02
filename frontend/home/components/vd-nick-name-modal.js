@@ -1,3 +1,5 @@
+import { icon } from "../../shared/icon.js";
+
 class VdNickNameModal extends HTMLElement {
   connectedCallback() {
     this._user = null;
@@ -184,7 +186,7 @@ class VdNickNameModal extends HTMLElement {
                 <span id="vnm-badge" class="vd-nick-badge" style="display:none">demo</span>
                 <div class="vd-nick-actions" id="vnm-actions">
                   <button class="vd-icon-btn" id="vnm-edit-btn" title="Modifica nickname">
-                    <i class="bi bi-pencil"></i>
+                    ${icon("pencil")}
                   </button>
                 </div>
               </div>
@@ -240,10 +242,10 @@ class VdNickNameModal extends HTMLElement {
 
     actionsEl.innerHTML = `
       <button class="vd-icon-btn" id="vnm-confirm-btn" title="Conferma">
-        <i class="bi bi-check2"></i>
+        ${icon("check2")}
       </button>
       <button class="vd-icon-btn danger" id="vnm-cancel-btn" title="Annulla">
-        <i class="bi bi-x-lg"></i>
+        ${icon("x-lg")}
       </button>
     `;
 
@@ -275,7 +277,7 @@ class VdNickNameModal extends HTMLElement {
     const actionsEl = this.querySelector("#vnm-actions");
     actionsEl.innerHTML = `
       <button class="vd-icon-btn" id="vnm-edit-btn" title="Modifica nickname">
-        <i class="bi bi-pencil"></i>
+        ${icon("pencil")}
       </button>
     `;
 
@@ -336,7 +338,7 @@ class VdNickNameModal extends HTMLElement {
     const confirmBtn = this.querySelector("#vnm-confirm-btn");
     if (confirmBtn) {
       confirmBtn.disabled = false;
-      confirmBtn.innerHTML = '<i class="bi bi-check2"></i>';
+      confirmBtn.innerHTML = icon("check2");
     }
   }
 }

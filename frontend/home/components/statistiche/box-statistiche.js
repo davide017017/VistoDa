@@ -1,3 +1,5 @@
+import { icon } from "../../../shared/icon.js";
+
 class BoxStatistiche extends HTMLElement {
   connectedCallback() {
     this.render();
@@ -44,7 +46,7 @@ class BoxStatistiche extends HTMLElement {
           gap: 8px;
         }
 
-        box-statistiche .vd-stat-row i {
+        box-statistiche .vd-stat-row .vd-icon {
           font-size: 0.7rem;
           color: #444;
           text-align: center;
@@ -87,35 +89,35 @@ class BoxStatistiche extends HTMLElement {
       <!-- STATO -->
       <div class="vd-stats-section-label">Stato</div>
       <div class="vd-stat-rows">
-        ${this._row("bi-collection", "Totale", totale, 100, true)}
-        ${this._row("bi-check2", "Visti", completati, pct(completati, totale))}
-        ${this._row("bi-eye", "In corso", in_corso, pct(in_corso, totale))}
-        ${this._row("bi-star", "Consigliati", consigliati, pct(consigliati, totale))}
+        ${this._row("collection", "Totale", totale, 100, true)}
+        ${this._row("check2", "Visti", completati, pct(completati, totale))}
+        ${this._row("eye", "In corso", in_corso, pct(in_corso, totale))}
+        ${this._row("star", "Consigliati", consigliati, pct(consigliati, totale))}
       </div>
 
       <!-- CATEGORIA -->
       <div class="vd-stats-section-label">Categoria</div>
       <div class="vd-stat-rows">
-        ${this._row("bi-film", "Film", film, pct(film, totale))}
-        ${this._row("bi-tv", "Serie", serie, pct(serie, totale))}
-        ${this._row("bi-play-circle", "Anime", anime, pct(anime, totale))}
-        ${this._row("bi-mic", "Stand-up", standup, pct(standup, totale))}
+        ${this._row("film", "Film", film, pct(film, totale))}
+        ${this._row("tv", "Serie", serie, pct(serie, totale))}
+        ${this._row("play-circle", "Anime", anime, pct(anime, totale))}
+        ${this._row("mic", "Stand-up", standup, pct(standup, totale))}
       </div>
 
       <!-- VISTO IL -->
       <div class="vd-stats-section-label">Visto il</div>
       <div class="vd-stat-rows">
-        ${this._row("bi-eye", "7 giorni", visto7, pct(visto7, totale))}
-        ${this._row("bi-eye", "30 giorni", visto30, pct(visto30, totale))}
-        ${this._row("bi-eye", "365 giorni", visto365, pct(visto365, totale))}
+        ${this._row("eye", "7 giorni", visto7, pct(visto7, totale))}
+        ${this._row("eye", "30 giorni", visto30, pct(visto30, totale))}
+        ${this._row("eye", "365 giorni", visto365, pct(visto365, totale))}
       </div>
     `;
   }
 
-  _row(icon, label, value, barPct, isTotal = false) {
+  _row(iconName, label, value, barPct, isTotal = false) {
     return `
       <div class="vd-stat-row${isTotal ? " is-total" : ""}">
-        <i class="bi ${icon}"></i>
+        ${icon(iconName)}
         <span class="vd-stat-row-label">${label}</span>
         <div class="vd-bar-track">
           <div class="vd-bar-fill" style="width:${barPct}%"></div>

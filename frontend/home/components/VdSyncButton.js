@@ -1,3 +1,5 @@
+import { icon, setIcon } from "../../shared/icon.js";
+
 class VdSyncButton extends HTMLElement {
   connectedCallback() {
     if (
@@ -130,7 +132,7 @@ class VdSyncButton extends HTMLElement {
     this.innerHTML += `
       <button id="syncBtn" class="vd-sync-btn">
         <span class="vd-dev-badge">dev</span>
-        <i class="bi bi-arrow-down-up vd-icon"></i>
+        ${icon("arrow-down-up")}
         <span class="vd-label">Sincronizza DB → Locale</span>
       </button>
     `;
@@ -142,7 +144,7 @@ class VdSyncButton extends HTMLElement {
 
       btn.disabled = true;
       btn.className = "vd-sync-btn loading";
-      icon.className = "bi bi-arrow-repeat vd-icon";
+      setIcon(icon, "arrow-repeat");
       span.textContent = "Sincronizzazione...";
 
       try {
@@ -158,13 +160,13 @@ class VdSyncButton extends HTMLElement {
         }
 
         btn.className = "vd-sync-btn success";
-        icon.className = "bi bi-check2 vd-icon";
+        setIcon(icon, "check2");
         span.textContent = "Sincronizzato!";
 
         setTimeout(() => reset(), 2000);
       } catch (err) {
         btn.className = "vd-sync-btn error";
-        icon.className = "bi bi-x vd-icon";
+        setIcon(icon, "x");
         span.textContent = "Errore: " + err.message;
 
         setTimeout(() => reset(), 3000);
@@ -172,7 +174,7 @@ class VdSyncButton extends HTMLElement {
 
       function reset() {
         btn.className = "vd-sync-btn";
-        icon.className = "bi bi-arrow-down-up vd-icon";
+        setIcon(icon, "arrow-down-up");
         span.textContent = "Sincronizza DB → Locale";
         btn.disabled = false;
       }

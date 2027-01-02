@@ -1,3 +1,4 @@
+import { icon } from "../../shared/icon.js";
 import { escapeHtml } from "../../shared/escapeHtml.js";
 
 class VdTmdbReportModal extends HTMLElement {
@@ -200,7 +201,7 @@ class VdTmdbReportModal extends HTMLElement {
     this.querySelector("#vd-tr-body").innerHTML = `
       <!-- Trovati -->
       <div class="vd-tr-section-label">
-        <i class="bi bi-check2" style="color:#4a7a5b;"></i> Trovati
+        ${icon("check2", 'style="color:#4a7a5b;"')} Trovati
       </div>
       <div class="vd-tr-found-row">
         <span class="vd-tr-count">${found} / ${total}</span>
@@ -211,7 +212,7 @@ class VdTmdbReportModal extends HTMLElement {
 
       <!-- Non trovati -->
       <div class="vd-tr-section-label">
-        <i class="bi bi-x" style="color:#7a3a3a;"></i>
+        ${icon("x", 'style="color:#7a3a3a;"')}
         Non trovati${notFound.length ? ` (${notFound.length})` : ""}
       </div>
       <div class="vd-tr-nf-list">
