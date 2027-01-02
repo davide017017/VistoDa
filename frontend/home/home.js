@@ -5,6 +5,7 @@ import {
   updateMedia,
   deleteMedia,
 } from "./services/mediaService.js";
+import { STATUS_LABELS } from "../shared/labels.js";
 import { fetchCurrentUser, updateNickname } from "./services/userService.js";
 
 requireAuth();
@@ -79,8 +80,14 @@ function hideOverlay() {
 async function loadMedia() {
   allMedia = await fetchMedia();
   loaded = true;
+
+  // I voti già in cache sono disponibili subito, gli altri arrivano dopo
+  const ratings = currentFilters.sort.startsWith("tmdb_rating")
+    ? document.querySelector("vd-media-list").fetchAllTmdbInfo(allMedia)
+    : null;
   applyFilters();
   refreshStats();
+  ratings?.then(applyFilters);
 }
 
 async function loadPage() {
@@ -201,7 +208,8 @@ function init() {
   document.addEventListener("delete-media-request", (e) => {
     pendingDeleteId = e.detail.id;
     const { title, type, year, status } = e.detail;
-    const parts = [title, type, year, status].filter(Boolean);
+    const statusLabel = STATUS_LABELS[status] ?? status;
+    const parts = [title, type, year, statusLabel].filter(Boolean);
     document.getElementById("deleteModalTitle").textContent = parts.join(" · ");
     deleteModal.show();
   });

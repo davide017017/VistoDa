@@ -123,14 +123,17 @@ class VdInfoModal extends HTMLElement {
 
     this._modal = new bootstrap.Modal(this.querySelector("#infoModal"));
 
+    let lastRequest = 0;
+
     document.addEventListener("open-info-modal", async (e) => {
+      const request = ++lastRequest;
       const { title, type } = e.detail;
       this.querySelector("#vd-info-header-title").textContent = title;
       this._showLoading();
       this._modal.show();
 
       const info = await fetchTmdbInfo({ title, type });
-      this._showResult(info);
+      if (request === lastRequest) this._showResult(info);
     });
   }
 

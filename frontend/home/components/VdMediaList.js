@@ -1,5 +1,6 @@
 import { escapeHtml } from "../../shared/escapeHtml.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
+import { STATUS_LABELS } from "../../shared/labels.js";
 import { updateMedia } from "../services/mediaService.js";
 
 // Cache in memoria: "title::type" → { posterUrl, year, rating } | null
@@ -70,19 +71,21 @@ class VdMediaList extends HTMLElement {
     await Promise.all(
       items.map(async (item) => {
         const cacheKey = `${item.title}::${item.type}`;
-        if (posterCache.has(cacheKey)) return;
-        const result = await fetchTmdbInfo({
-          title: item.title,
-          type: item.type,
-        });
-        const info = result
-          ? {
-              posterUrl: result.posterUrl || null,
-              year: result.year || null,
-              rating: result.rating || null,
-            }
-          : null;
-        posterCache.set(cacheKey, info);
+        if (!posterCache.has(cacheKey)) {
+          const result = await fetchTmdbInfo({
+            title: item.title,
+            type: item.type,
+          });
+          const info = result
+            ? {
+                posterUrl: result.posterUrl || null,
+                year: result.year || null,
+                rating: result.rating || null,
+              }
+            : null;
+          posterCache.set(cacheKey, info);
+        }
+        const info = posterCache.get(cacheKey);
         if (info?.rating) {
           this.dispatchEvent(
             new CustomEvent("tmdb-rating-loaded", {
@@ -388,7 +391,7 @@ class VdMediaList extends HTMLElement {
             </span>
             <!-- RIGA 2: status + visto il -->
             <span style="color:#888; font-size:0.72rem; display:flex; align-items:center; gap:0.35rem;">
-              <span><i class="bi ${statusIcon[item.status] || "bi-circle"}"></i> <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${escapeHtml(item.status)}</span></span>
+              <span><i class="bi ${statusIcon[item.status] || "bi-circle"}"></i> <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span></span>
               ${item.visto_il ? `<span style="color:#333;">|</span><i class="bi bi-eye-fill" style="color:#5a8a5a; font-size:0.6rem;"></i><span style="color:#5a8a5a; font-size:0.7rem;">${escapeHtml(this._formatVistoIl(item.visto_il))}</span>` : ""}
             </span>
           </small>

@@ -1,3 +1,5 @@
+import { STATUS_LABELS } from "../../shared/labels.js";
+
 class VdMediaModal extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
@@ -240,9 +242,9 @@ class VdMediaModal extends HTMLElement {
                 <div class="vd-field mb-0">
                   <label class="vd-label">Stato</label>
                   <div id="mediaStatusPills" class="pill-row">
-                    ${this.renderPill("completed", "Visto", "bi-check")}
-                    ${this.renderPill("watching", "In corso", "bi-eye")}
-                    ${this.renderPill("recommended", "Consigliati", "bi-star")}
+                    ${this.renderPill("completed", STATUS_LABELS.completed, "bi-check")}
+                    ${this.renderPill("watching", STATUS_LABELS.watching, "bi-eye")}
+                    ${this.renderPill("recommended", STATUS_LABELS.recommended, "bi-star")}
                   </div>
                 </div>
               </div>
