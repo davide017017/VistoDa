@@ -11,7 +11,7 @@
   color: var(--vd-color-text-muted);
 }
 
-/* L'area di tocco del pulsante dell'anno sta sopra la linea seguente */
+/* L'area di tocco del pulsante dell'anno (32px) sta sopra la linea seguente */
 .vd-media-meta:has(.vd-media-meta__year-save) {
   z-index: 1;
 }
@@ -58,5 +58,5 @@
 .vd-media-meta__year-save::after {
   content: "";
   position: absolute;
-  inset: -11px;
+  inset: -5px;
 }
