@@ -29,12 +29,28 @@ function showToast(msg) {
   }, 3000);
 }
 
+const loginBtn = document.getElementById("loginBtn");
+const demoBtn = document.getElementById("demoBtn");
+
+function setPending(activeBtn) {
+  loginBtn.disabled = demoBtn.disabled = Boolean(activeBtn);
+  loginBtn.textContent = "Accedi";
+  demoBtn.textContent = "Accedi come Demo";
+  if (activeBtn) activeBtn.textContent = "Accesso in corso…";
+}
+
+// Tornando indietro il browser può ripristinare la pagina con i pulsanti disattivati
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) setPending(null);
+});
+
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
 
+  setPending(loginBtn);
   try {
     const res = await fetch(`${API_BASE_URL}/auth/login`, {
       method: "POST",
@@ -50,6 +66,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
       } else {
         showToast("Email o password errati");
       }
+      setPending(null);
       return;
     }
 
@@ -58,10 +75,12 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     window.location.href = "../home/home.html";
   } catch {
     showToast("Errore di connessione");
+    setPending(null);
   }
 });
 
-document.getElementById("demoBtn").addEventListener("click", async () => {
+demoBtn.addEventListener("click", async () => {
+  setPending(demoBtn);
   try {
     const res = await fetch(`${API_BASE_URL}/auth/demo`, {
       method: "POST",
@@ -69,6 +88,7 @@ document.getElementById("demoBtn").addEventListener("click", async () => {
 
     if (!res.ok) {
       showToast("Demo momentaneamente non disponibile");
+      setPending(null);
       return;
     }
 
@@ -77,5 +97,6 @@ document.getElementById("demoBtn").addEventListener("click", async () => {
     window.location.href = "../home/home.html";
   } catch {
     showToast("Errore di connessione");
+    setPending(null);
   }
 });
