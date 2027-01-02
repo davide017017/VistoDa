@@ -1,0 +1,31 @@
+.vd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vd-space-2);
+  min-height: var(--vd-touch);
+  padding: var(--vd-space-2) var(--vd-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--vd-radius-sm);
+  background-color: transparent;
+}
+
+.vd-button:disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.vd-button--primary {
+  color: var(--vd-color-on-gold);
+  background-color: var(--vd-color-gold);
+  font-weight: var(--vd-weight-medium);
+}
+
+.vd-button--outline {
+  color: var(--vd-color-gold-text);
+  border-color: var(--vd-color-gold);
+}
+
+.vd-button--block {
+  width: 100%;
+}

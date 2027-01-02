@@ -1,0 +1,9 @@
+/* Scritta "VistoDa" */
+.vd-brand {
+  color: var(--vd-color-gold-light);
+}
+
+/* Logo in corpo grande: qui basta un contrasto di 3:1 */
+.vd-brand__accent {
+  color: var(--vd-color-gold);
+}

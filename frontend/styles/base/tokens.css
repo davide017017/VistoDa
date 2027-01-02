@@ -1,0 +1,83 @@
+/* Unico posto in cui si scrivono colori, misure, ombre e livelli. */
+:root {
+  /* Superfici, dalla più scura alla più chiara */
+  --vd-color-black: #000000;
+  --vd-color-bg: #0f0f0f;
+  --vd-color-surface: #141414;
+  --vd-color-surface-raised: #1a1a1a;
+  --vd-color-surface-input: #262626;
+  --vd-color-border: #2a2a2a;
+
+  /* Testo: muted è il più scuro che resta leggibile su ogni superficie */
+  --vd-color-text: #eaeaea;
+  --vd-color-text-soft: #bbbbbb;
+  --vd-color-text-muted: #8f8f8f;
+
+  /* Oro: il primo per sfondi e bordi, gli altri per il testo */
+  --vd-color-gold: #8c7a5b;
+  --vd-color-gold-text: #a8906a;
+  --vd-color-gold-soft: #c8b898;
+  --vd-color-gold-light: #e6d5b8;
+  --vd-color-on-gold: #0f0f0f;
+
+  /* Stati e dati */
+  --vd-color-danger: #dc3545;
+  --vd-color-danger-text: #ea6b76;
+  --vd-color-on-danger: #ffffff;
+  --vd-color-success: #639663;
+  --vd-color-rating: #e8943a;
+  --vd-color-highlight: #e8c87a;
+  --vd-color-tmdb: #01b4e4;
+
+  /* Caratteri */
+  --vd-font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+    Arial, sans-serif;
+  --vd-font-mono: "JetBrains Mono", "Fira Mono", "Courier New", monospace;
+  --vd-text-xs: 0.75rem;
+  --vd-text-sm: 0.875rem;
+  --vd-text-md: 1rem;
+  --vd-text-lg: clamp(1.375rem, 1.3rem + 0.6vw, 1.75rem);
+  --vd-text-xl: 2.25rem;
+  --vd-weight-medium: 500;
+  --vd-weight-bold: 600;
+  --vd-leading-tight: 1.2;
+  --vd-leading-normal: 1.5;
+
+  /* Spazi */
+  --vd-space-1: 0.25rem;
+  --vd-space-2: 0.5rem;
+  --vd-space-3: 0.75rem;
+  --vd-space-4: 1rem;
+  --vd-space-5: 1.5rem;
+  --vd-space-6: 3rem;
+  --vd-touch: 2.75rem; /* 44px: lato minimo di ciò che si tocca */
+
+  /* Angoli */
+  --vd-radius-sm: 0.375rem;
+  --vd-radius-md: 0.625rem;
+  --vd-radius-pill: 999px;
+
+  /* Ombre */
+  --vd-shadow-card: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  --vd-shadow-glow: 0 0 0.75rem rgba(140, 122, 91, 0.3);
+
+  /* Livelli: notifica e caricamento stanno sopra alle finestre (1055 in Bootstrap) */
+  --vd-z-raised: 1;
+  --vd-z-dialog: 1050;
+  --vd-z-tooltip: 1060;
+  --vd-z-overlay: 1070;
+  --vd-z-toast: 1080;
+
+  /* Movimento */
+  --vd-duration-fast: 0.2s;
+  --vd-duration-slow: 0.4s;
+}
+
+/* 1ms e non 0: con 0 l'evento transitionend non parte */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vd-duration-fast: 1ms;
+    --vd-duration-slow: 1ms;
+  }
+}

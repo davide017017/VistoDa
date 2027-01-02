@@ -1,0 +1,24 @@
+body {
+  font-family: var(--vd-font-sans);
+  font-size: var(--vd-text-md);
+  line-height: var(--vd-leading-normal);
+  color: var(--vd-color-text);
+  background-color: var(--vd-color-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-size: var(--vd-text-lg);
+  font-weight: var(--vd-weight-bold);
+  line-height: var(--vd-leading-tight);
+}
+
+a {
+  color: var(--vd-color-gold-text);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,7 @@
+/* Icona da assets/icons/icons.svg: segue corpo e colore del testo */
+.vd-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: currentColor;
+}

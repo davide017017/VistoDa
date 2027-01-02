@@ -1,0 +1,15 @@
+/* Riga orizzontale con un testo al centro */
+.vd-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--vd-space-2);
+  font-size: var(--vd-text-sm);
+  color: var(--vd-color-text-muted);
+}
+
+.vd-divider::before,
+.vd-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--vd-color-border);
+}

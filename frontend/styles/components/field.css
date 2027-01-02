@@ -1,0 +1,43 @@
+/* Etichetta + campo, con eventuale pulsante dentro il campo */
+.vd-field__label {
+  display: inline-block;
+  margin-bottom: var(--vd-space-2);
+  color: var(--vd-color-gold-soft);
+}
+
+.vd-field__control {
+  display: block;
+  width: 100%;
+  min-height: var(--vd-touch);
+  padding: var(--vd-space-2) var(--vd-space-3);
+  border: 0;
+  border-radius: var(--vd-radius-sm);
+  color: var(--vd-color-text);
+  background-color: var(--vd-color-surface-input);
+}
+
+.vd-field__group {
+  position: relative;
+}
+
+.vd-field__group .vd-field__control {
+  padding-right: var(--vd-touch);
+}
+
+/* Edge aggiunge un proprio occhio accanto al nostro */
+.vd-field__group .vd-field__control::-ms-reveal {
+  display: none;
+}
+
+.vd-field__action {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--vd-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--vd-radius-sm);
+  color: var(--vd-color-text-muted);
+  background-color: transparent;
+}

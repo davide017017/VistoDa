@@ -1,0 +1,44 @@
+/* Suggerimento sotto un pulsante. Il testo segue subito il pulsante:
+   <div class="vd-tooltip"><button>…</button><span class="vd-tooltip__text">…</span></div> */
+.vd-tooltip {
+  position: relative;
+}
+
+.vd-tooltip__text {
+  position: absolute;
+  top: calc(100% + var(--vd-space-2));
+  left: 50%;
+  z-index: var(--vd-z-tooltip);
+  width: max-content;
+  max-width: 12.5rem;
+  padding: var(--vd-space-1) var(--vd-space-2);
+  border-radius: var(--vd-radius-sm);
+  color: var(--vd-color-text);
+  background-color: var(--vd-color-black);
+  font-size: var(--vd-text-sm);
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--vd-duration-fast) ease,
+    visibility var(--vd-duration-fast);
+}
+
+.vd-tooltip__text::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  border: 0.4rem solid transparent;
+  border-top-width: 0;
+  border-bottom-color: var(--vd-color-black);
+  transform: translateX(-50%);
+}
+
+.vd-tooltip > :hover + .vd-tooltip__text,
+.vd-tooltip > :focus-visible + .vd-tooltip__text {
+  opacity: 1;
+  visibility: visible;
+}
