@@ -5,27 +5,12 @@ import { timeoutSignal } from "../shared/api.js";
 function showToast(msg) {
   const toast = document.createElement("div");
   toast.textContent = msg;
-  toast.style.cssText = `
-    position: fixed;
-    top: 50%;
-    transform: translateX(-50%) translateY(-50%);
-    pointer-events: none;
-    left: 50%;
-    background: #1a1a1a;
-    color: #fff;
-    border: 1px solid #dc3545;
-    border-radius: 0.75rem;
-    padding: 0.75rem 1.5rem;
-    box-shadow: 0 0 12px rgba(184,145,68,0.3);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    z-index: 9999;
-    white-space: nowrap;
-  `;
+  toast.className = "vd-toast vd-toast--center vd-toast--error";
+  toast.setAttribute("role", "alert");
   document.body.appendChild(toast);
-  requestAnimationFrame(() => (toast.style.opacity = "1"));
+  requestAnimationFrame(() => toast.classList.add("vd-toast--visible"));
   setTimeout(() => {
-    toast.style.opacity = "0";
+    toast.classList.remove("vd-toast--visible");
     toast.addEventListener("transitionend", () => toast.remove());
   }, 3000);
 }
@@ -45,11 +30,26 @@ window.addEventListener("pageshow", (e) => {
   if (e.persisted) setPending(null);
 });
 
+const passwordInput = document.getElementById("password");
+const passwordToggle = document.getElementById("passwordToggle");
+
+passwordToggle.addEventListener("click", () => {
+  const visible = passwordInput.type === "password";
+  passwordInput.type = visible ? "text" : "password";
+  passwordToggle.setAttribute("aria-pressed", visible);
+  passwordToggle
+    .querySelector("use")
+    .setAttribute(
+      "href",
+      `../assets/icons/icons.svg#${visible ? "eye-slash" : "eye"}`,
+    );
+});
+
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+  const password = passwordInput.value;
 
   setPending(loginBtn);
   const signal = timeoutSignal();

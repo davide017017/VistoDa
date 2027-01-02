@@ -12,140 +12,94 @@
     <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico" />
     <meta name="theme-color" content="#0f0f0f" />
 
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../styles/base/tokens.css" />
+    <link rel="stylesheet" href="../styles/base/reset.css" />
+    <link rel="stylesheet" href="../styles/base/typography.css" />
 
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="../styles/components/brand.css" />
+    <link rel="stylesheet" href="../styles/components/button.css" />
+    <link rel="stylesheet" href="../styles/components/card.css" />
+    <link rel="stylesheet" href="../styles/components/divider.css" />
+    <link rel="stylesheet" href="../styles/components/field.css" />
+    <link rel="stylesheet" href="../styles/components/icon.css" />
+    <link rel="stylesheet" href="../styles/components/toast.css" />
+    <link rel="stylesheet" href="../styles/components/tooltip.css" />
+
+    <link rel="stylesheet" href="../styles/pages/login.css" />
   </head>
 
-  <body
-    class="d-flex align-items-center vh-100"
-    style="background-color: #0f0f0f"
-  >
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-4 col-lg-3">
-          <div
-            class="card border-0 shadow-lg"
-            style="background-color: #1a1a1a"
-          >
-            <div class="card-body p-4">
-              <h3 class="text-center fw-semibold mb-4" style="color: #e6d5b8">
-                Visto<span style="color: #8c7a5b">Da</span>
-              </h3>
+  <body>
+    <main class="vd-login">
+      <div class="vd-card">
+        <h1 class="vd-brand vd-login__title">
+          Visto<span class="vd-brand__accent">Da</span>
+        </h1>
 
-              <form id="loginForm" novalidate>
-                <div class="mb-3">
-                  <label for="email" class="form-label" style="color: #c8b898"
-                    >Email</label
-                  >
-                  <input
-                    type="email"
-                    id="email"
-                    class="form-control border-0"
-                    required
-                    style="background-color: #262626; color: #eaeaea"
-                  />
-                </div>
+        <form id="loginForm" class="vd-login__form" novalidate>
+          <div class="vd-field">
+            <label for="email" class="vd-field__label">Email</label>
+            <input type="email" id="email" class="vd-field__control" required />
+          </div>
 
-                <div class="mb-4">
-                  <label for="password" class="form-label" style="color: #c8b898"
-                    >Password</label
-                  >
-                  <div class="input-group">
-                    <input
-                      type="password"
-                      id="password"
-                      class="form-control border-0"
-                      required
-                      style="background-color: #262626; color: #eaeaea"
-                    />
-                    <button
-                      type="button"
-                      class="btn border-0"
-                      style="background-color: #262626; color: #5c5c5c"
-                      onclick="
-                        const p = document.getElementById('password');
-                        const i = this.querySelector('i');
-                        if (p.type === 'password') {
-                          p.type = 'text';
-                          i.className = 'bi bi-eye-slash';
-                        } else {
-                          p.type = 'password';
-                          i.className = 'bi bi-eye';
-                        }
-                      "
-                    >
-                      <i class="bi bi-eye"></i>
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  id="loginBtn"
-                  class="btn w-100 fw-medium"
-                  style="background-color: #8c7a5b; color: #0f0f0f"
-                >
-                  Accedi
-                </button>
-              </form>
-
-              <div class="d-flex align-items-center my-3">
-                <hr class="flex-grow-1" style="border-color: #333" />
-                <small class="mx-2" style="color: #5c5c5c">oppure</small>
-                <hr class="flex-grow-1" style="border-color: #333" />
-              </div>
-
+          <div class="vd-field">
+            <label for="password" class="vd-field__label">Password</label>
+            <div class="vd-field__group">
+              <input
+                type="password"
+                id="password"
+                class="vd-field__control"
+                required
+              />
               <button
-                id="demoBtn"
                 type="button"
-                class="btn w-100"
-                style="
-                  border: 1px solid #8c7a5b;
-                  color: #8c7a5b;
-                  background: transparent;
-                "
-                data-bs-toggle="tooltip"
-                data-bs-placement="bottom"
-                title="Accedi con un account di prova in sola lettura"
+                id="passwordToggle"
+                class="vd-field__action"
+                aria-label="Mostra password"
+                aria-pressed="false"
               >
-                Accedi come Demo
+                <svg class="vd-icon" aria-hidden="true">
+                  <use href="../assets/icons/icons.svg#eye"></use>
+                </svg>
               </button>
             </div>
           </div>
 
-          <div class="text-center mt-4">
-            <small style="color: #5c5c5c">
-              © 2026 VistoDa · Creato da
-              <a
-                href="https://davide-martinico-portfolio.netlify.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="color: #8c7a5b; text-decoration: none"
-                >Davide Martinico</a
-              >
-            </small>
-          </div>
+          <button
+            id="loginBtn"
+            class="vd-button vd-button--primary vd-button--block vd-login__submit"
+          >
+            Accedi
+          </button>
+        </form>
+
+        <div class="vd-divider vd-login__divider">oppure</div>
+
+        <div class="vd-tooltip">
+          <button
+            id="demoBtn"
+            type="button"
+            class="vd-button vd-button--outline vd-button--block"
+            aria-describedby="demoHint"
+          >
+            Accedi come Demo
+          </button>
+          <span id="demoHint" class="vd-tooltip__text" role="tooltip"
+            >Accedi con un account di prova in sola lettura</span
+          >
         </div>
       </div>
-    </div>
+
+      <footer class="vd-login__footer">
+        © 2026 VistoDa · Creato da
+        <a
+          href="https://davide-martinico-portfolio.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Davide Martinico</a
+        >
+      </footer>
+    </main>
 
     <script type="module" src="./login.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        document
-          .querySelectorAll('[data-bs-toggle="tooltip"]')
-          .forEach((el) => {
-            new bootstrap.Tooltip(el);
-          });
-      });
-    </script>
   </body>
 </html>
