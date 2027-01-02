@@ -368,12 +368,11 @@ class VdMediaModal extends HTMLElement {
       min,
       max,
       step,
-      defaultVal,
+      startVal,
     ) => {
       const input = this.querySelector(inputId);
       const minus = this.querySelector(minusId);
       const plus = this.querySelector(plusId);
-      const startVal = defaultVal !== undefined ? defaultVal : min;
 
       const updatePlusState = () => {
         const val = parseFloat(input.value);
@@ -382,13 +381,17 @@ class VdMediaModal extends HTMLElement {
       };
 
       minus.addEventListener("click", () => {
-        let v = parseFloat(input.value || startVal);
-        input.value = Math.max(min, parseFloat((v - step).toFixed(2)));
+        const v = parseFloat(input.value);
+        input.value = isNaN(v)
+          ? startVal
+          : Math.max(min, parseFloat((v - step).toFixed(2)));
         updatePlusState();
       });
       plus.addEventListener("click", () => {
-        let v = parseFloat(input.value || startVal);
-        input.value = Math.min(max, parseFloat((v + step).toFixed(2)));
+        const v = parseFloat(input.value);
+        input.value = isNaN(v)
+          ? startVal
+          : Math.min(max, parseFloat((v + step).toFixed(2)));
         updatePlusState();
       });
       input.addEventListener("input", updatePlusState);
@@ -402,6 +405,7 @@ class VdMediaModal extends HTMLElement {
       1,
       10,
       0.1,
+      6,
     );
     setupCounter(
       "#mediaYear",
@@ -410,6 +414,7 @@ class VdMediaModal extends HTMLElement {
       1900,
       currentYear,
       1,
+      currentYear,
     );
     setupCounter(
       "#vistoAnno",
@@ -420,13 +425,14 @@ class VdMediaModal extends HTMLElement {
       1,
       currentYear,
     );
-    setupCounter("#vistoMese", "#vistoMeseMinus", "#vistoMesePlus", 1, 12, 1);
+    setupCounter("#vistoMese", "#vistoMeseMinus", "#vistoMesePlus", 1, 12, 1, 1);
     setupCounter(
       "#vistoGiorno",
       "#vistoGiornoMinus",
       "#vistoGiornoPlus",
       1,
       31,
+      1,
       1,
     );
 
@@ -450,6 +456,13 @@ class VdMediaModal extends HTMLElement {
 
       if (!title || !this._selectedType || !this._selectedStatus) {
         alert("Compila tutti i campi obbligatori");
+        return;
+      }
+
+      if ((vistoGiorno && !vistoMese) || (vistoMese && !vistoAnno)) {
+        alert(
+          "La data in \"Visto il\" è incompleta. Inserisci solo l'anno, mese e anno, oppure la data intera.",
+        );
         return;
       }
 
@@ -525,9 +538,17 @@ class VdMediaModal extends HTMLElement {
     this.querySelector("#advancedToggle").classList.remove("open");
   }
 
+  // Riallinea i pulsanti +/− ai valori appena caricati
+  _refreshCounters() {
+    this.querySelectorAll(".vd-counter input").forEach((input) =>
+      input.dispatchEvent(new Event("input")),
+    );
+  }
+
   openCreate() {
     this._currentId = null;
     this._resetFields();
+    this._refreshCounters();
     this.querySelector("#mediaModalTitle").textContent = "Nuovo";
     this.querySelector("#mediaSave").textContent = "Crea";
     this._modal.show();
@@ -551,8 +572,7 @@ class VdMediaModal extends HTMLElement {
     this.querySelector("#vistoGiorno").value = vistoParts[2]
       ? parseInt(vistoParts[2])
       : "";
-    // Aggiorna stato at-max sul + anno dopo il caricamento
-    this.querySelector("#vistoAnno").dispatchEvent(new Event("input"));
+    this._refreshCounters();
 
     if (item.year) {
       this.querySelector("#advancedBody").classList.add("open");
