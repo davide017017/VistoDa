@@ -221,7 +221,7 @@ class VdMediaList extends HTMLElement {
           btn.innerHTML = `<i class="bi bi-arrow-repeat"></i>`;
           this.dispatchEvent(
             new CustomEvent("save-error", {
-              detail: { message: err.message },
+              detail: { error: err },
               bubbles: true,
             }),
           );

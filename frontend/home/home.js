@@ -10,10 +10,22 @@ import { fetchCurrentUser, updateNickname } from "./services/userService.js";
 
 requireAuth();
 
-function showToast(msg) {
+let toastTimer;
+
+function showToast(msg, { sticky = false } = {}) {
   document.getElementById("appToastMsg").textContent = msg;
-  const toastEl = document.getElementById("appToast");
-  bootstrap.Toast.getOrCreateInstance(toastEl).show();
+  const toast = bootstrap.Toast.getOrCreateInstance("#appToast", {
+    autohide: false,
+  });
+  toast.show();
+  clearTimeout(toastTimer);
+  if (!sticky) toastTimer = setTimeout(() => toast.hide(), 5000);
+}
+
+// Se l'esito è incerto l'avviso resta finché non lo si chiude
+function showSaveError(err, prefix = "") {
+  if (err.uncertain) showToast(err.message, { sticky: true });
+  else showToast(prefix + err.message);
 }
 
 let allMedia = [];
@@ -150,7 +162,9 @@ function init() {
     if (currentFilters.sort === "year_mismatch") applyFilters();
   });
 
-  document.addEventListener("save-error", (e) => showToast(e.detail.message));
+  document.addEventListener("save-error", (e) =>
+    showSaveError(e.detail.error),
+  );
 
   const mediaModal = document.querySelector("vd-media-modal");
 
@@ -159,7 +173,7 @@ function init() {
       await save();
     } catch (err) {
       mediaModal.confirmError();
-      showToast(`Non salvato. ${err.message}`);
+      showSaveError(err, "Non salvato. ");
       return;
     }
     mediaModal.confirmSuccess();
@@ -196,7 +210,7 @@ function init() {
       showToast("Nickname aggiornato");
     } catch (err) {
       nickModal.confirmError();
-      showToast(err.message);
+      showSaveError(err);
     }
   });
 
@@ -221,7 +235,7 @@ function init() {
       try {
         await deleteMedia(pendingDeleteId);
       } catch (err) {
-        showToast(`Non eliminato. ${err.message}`);
+        showSaveError(err, "Non eliminato. ");
         return;
       }
       await reloadAfterSave("Eliminato con successo");

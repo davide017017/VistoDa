@@ -1,5 +1,6 @@
 import { saveToken } from "../shared/auth.js";
 import { API_BASE_URL } from "../shared/config.js";
+import { timeoutSignal } from "../shared/api.js";
 
 function showToast(msg) {
   const toast = document.createElement("div");
@@ -51,11 +52,13 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   const password = document.getElementById("password").value;
 
   setPending(loginBtn);
+  const signal = timeoutSignal();
   try {
     const res = await fetch(`${API_BASE_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
+      signal,
     });
 
     if (!res.ok) {
@@ -74,16 +77,22 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     saveToken(data.access_token);
     window.location.href = "../home/home.html";
   } catch {
-    showToast("Errore di connessione");
+    showToast(
+      signal.aborted
+        ? "Il server non risponde. Riprova"
+        : "Errore di connessione",
+    );
     setPending(null);
   }
 });
 
 demoBtn.addEventListener("click", async () => {
   setPending(demoBtn);
+  const signal = timeoutSignal();
   try {
     const res = await fetch(`${API_BASE_URL}/auth/demo`, {
       method: "POST",
+      signal,
     });
 
     if (!res.ok) {
@@ -96,7 +105,11 @@ demoBtn.addEventListener("click", async () => {
     saveToken(data.access_token);
     window.location.href = "../home/home.html";
   } catch {
-    showToast("Errore di connessione");
+    showToast(
+      signal.aborted
+        ? "Il server non risponde. Riprova"
+        : "Errore di connessione",
+    );
     setPending(null);
   }
 });
