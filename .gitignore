@@ -19,3 +19,7 @@ XDevNote
 backend/app/data/admin/
 backend/app/data/demo/
 frontend/assets/Brainstorming
+
+# Regole locali per gli assistenti
+/AGENTS.md
+/CLAUDE.md
