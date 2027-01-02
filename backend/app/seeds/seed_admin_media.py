@@ -42,6 +42,8 @@ def seed_admin_media() -> None:
                         rating=Decimal(str(rating)) if rating is not None else None,
                         notes=item.get("notes"),
                         visto_il=item.get("visto_il"),
+                        tmdb_id=item.get("tmdb_id"),
+                        tmdb_type=item.get("tmdb_type"),
                         created_at=(
                             datetime.fromisoformat(created_at_str)
                             if created_at_str

@@ -77,7 +77,8 @@ print(f"Admin trovato: {admin['nickname']} ({admin['email']})")
 with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
     cur.execute(
         """
-        SELECT title, type, status, year, rating, notes, visto_il, updated_at
+        SELECT title, type, status, year, rating, notes, visto_il,
+               tmdb_id, tmdb_type, updated_at
         FROM media
         WHERE user_id = %s
         ORDER BY updated_at ASC NULLS FIRST
@@ -100,6 +101,8 @@ def serialize(row):
         "rating": float(row["rating"]) if row["rating"] is not None else None,
         "notes": row["notes"],
         "visto_il": row["visto_il"],
+        "tmdb_id": row["tmdb_id"],
+        "tmdb_type": row["tmdb_type"],
         "updated_at": (
             row["updated_at"].strftime("%Y-%m-%dT%H:%M:%S")
             if row["updated_at"]

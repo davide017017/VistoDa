@@ -90,3 +90,23 @@ def test_sync_only_available_locally(client, auth, monkeypatch):
     finally:
         monkeypatch.undo()
         importlib.reload(main)
+
+
+def test_tmdb_link(client, auth):
+    headers = auth("anna")
+    plain = client.post("/media/", json=MEDIA, headers=headers).json()
+    assert (plain["tmdb_id"], plain["tmdb_type"]) == (None, None)
+
+    url = f"/media/{plain['id']}"
+    link = {"tmdb_id": 36657, "tmdb_type": "movie"}
+    linked = client.put(url, json=link, headers=headers).json()
+    assert (linked["tmdb_id"], linked["tmdb_type"]) == (36657, "movie")
+
+    # Le altre modifiche non toccano il collegamento
+    assert client.put(url, json={"year": 2000}, headers=headers).json()["tmdb_id"] == 36657
+
+    for bad in ({"tmdb_id": 1}, {"tmdb_id": 1, "tmdb_type": "person"}):
+        assert client.put(url, json=bad, headers=headers).status_code == 422
+
+    unlink = {"tmdb_id": None, "tmdb_type": None}
+    assert client.put(url, json=unlink, headers=headers).json()["tmdb_id"] is None

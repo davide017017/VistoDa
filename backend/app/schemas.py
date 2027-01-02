@@ -2,7 +2,7 @@ import re
 from datetime import datetime
 from typing import Literal, Optional
 from decimal import Decimal
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 
 class UserLogin(BaseModel):
@@ -39,6 +39,15 @@ class ConfigOut(BaseModel):
     tmdb_token: str
 
 
+# L'id TMDB da solo non basta: film e serie usano gli stessi numeri
+class TmdbPairCheck(BaseModel):
+    @model_validator(mode="after")
+    def check_tmdb_pair(self):
+        if (self.tmdb_id is None) != (self.tmdb_type is None):
+            raise ValueError("tmdb_id e tmdb_type vanno indicati insieme")
+        return self
+
+
 class MediaBase(BaseModel):
     title: str = Field(min_length=1)
     type: Literal["film", "serie", "anime", "standup"]
@@ -47,6 +56,8 @@ class MediaBase(BaseModel):
     rating: Optional[Decimal] = Field(None, ge=1, le=10, max_digits=4, decimal_places=2)
     notes: Optional[str] = None
     visto_il: Optional[str] = None
+    tmdb_id: Optional[int] = Field(None, gt=0, lt=2**31)
+    tmdb_type: Optional[Literal["movie", "tv"]] = None
 
     @field_validator("visto_il")
     @classmethod
@@ -58,11 +69,11 @@ class MediaBase(BaseModel):
         return v
 
 
-class MediaCreate(MediaBase):
+class MediaCreate(MediaBase, TmdbPairCheck):
     pass
 
 
-class MediaUpdate(BaseModel):
+class MediaUpdate(TmdbPairCheck):
     title: Optional[str] = None
     type: Optional[Literal["film", "serie", "anime", "standup"]] = None
     status: Optional[str] = None
@@ -70,6 +81,8 @@ class MediaUpdate(BaseModel):
     rating: Optional[Decimal] = Field(None, ge=1, le=10, max_digits=4, decimal_places=2)
     notes: Optional[str] = None
     visto_il: Optional[str] = None
+    tmdb_id: Optional[int] = Field(None, gt=0, lt=2**31)
+    tmdb_type: Optional[Literal["movie", "tv"]] = None
 
     @field_validator("visto_il")
     @classmethod

@@ -39,6 +39,8 @@ def seed_demo_media() -> None:
                     year=item.get("year"),
                     rating=Decimal(str(rating)) if rating is not None else None,
                     notes=item.get("notes"),
+                    tmdb_id=item.get("tmdb_id"),
+                    tmdb_type=item.get("tmdb_type"),
                     updated_at=(
                         datetime.fromisoformat(updated_at_str)
                         if updated_at_str
