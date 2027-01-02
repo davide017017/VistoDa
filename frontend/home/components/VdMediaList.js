@@ -1,4 +1,4 @@
-import { icon } from "../../shared/icon.js";
+import { icon, setIcon } from "../../shared/icon.js";
 import { escapeHtml } from "../../shared/escapeHtml.js";
 import { fetchTmdbInfo } from "../../shared/infoService.js";
 import { STATUS_LABELS } from "../../shared/labels.js";
@@ -10,7 +10,7 @@ const posterCache = new Map();
 class VdMediaList extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-      <div class="list-group" id="mediaContainer"></div>
+      <div class="vd-media-list" id="mediaContainer"></div>
     `;
 
     this._posterObserver = new IntersectionObserver(
@@ -24,6 +24,7 @@ class VdMediaList extends HTMLElement {
       },
       { rootMargin: "100px" },
     );
+    this._attachEvents();
   }
 
   async _loadPosterAndYear(img) {
@@ -49,7 +50,7 @@ class VdMediaList extends HTMLElement {
 
     if (info.posterUrl) this._showPoster(img, info.posterUrl);
 
-    const row = img.closest(".list-group-item");
+    const row = img.closest(".vd-media-row");
     if (!row) return;
 
     if (info.year) {
@@ -100,13 +101,12 @@ class VdMediaList extends HTMLElement {
   }
 
   _showPoster(img, url) {
-    const thumb = img.closest(".vd-poster-wrap");
+    const thumb = img.closest(".vd-media-row__poster");
     if (!thumb) return;
     const tempImg = new Image();
     tempImg.onload = () => {
       img.src = url;
-      img.style.opacity = "1";
-      thumb.querySelector(".vd-poster-placeholder")?.remove();
+      thumb.classList.add("vd-media-row__poster--loaded");
     };
     tempImg.src = url;
   }
@@ -114,9 +114,9 @@ class VdMediaList extends HTMLElement {
   showLoadError(message, onRetry) {
     const container = this.querySelector("#mediaContainer");
     container.innerHTML = `
-      <div class="text-center text-secondary py-4" role="alert">
+      <div class="vd-media-list__message" role="alert">
         <p id="loadErrorMsg"></p>
-        <button type="button" class="btn btn-outline-secondary btn-sm">Riprova</button>
+        <button type="button" class="vd-button vd-button--neutral">Riprova</button>
       </div>
     `;
     container.querySelector("#loadErrorMsg").textContent = message;
@@ -129,27 +129,12 @@ class VdMediaList extends HTMLElement {
   }
 
   _renderTmdbRating(row, tmdbRating) {
-    const ratingWrap = row.querySelector(".vd-rating-wrap");
-    if (!ratingWrap) return;
-
-    const dbRating = row.dataset.rating ? parseFloat(row.dataset.rating) : null;
-
-    const ourPart = dbRating
-      ? `<span>⭐ ${dbRating}</span><span style="color:#444; margin:0 0.1rem;">·</span>`
-      : "";
-
-    const tmdbPart = `
-      ${icon("camera-video", 'style="font-size:0.6rem; color:#01b4e4; flex-shrink:0;"')}
-      <span style="color:#7ab8d4; font-size:0.72rem;">${escapeHtml(tmdbRating)}</span>
-    `;
-
-    ratingWrap.innerHTML =
-      ourPart + tmdbPart + `<span style="color:#333;">|</span>`;
+    row.querySelector(".vd-media-row__tmdb").innerHTML =
+      `${icon("camera-video")} ${escapeHtml(tmdbRating)}`;
   }
 
   _renderYearDiff(row, dbYear, tmdbYear) {
-    const yearWrap = row.querySelector(".vd-year-wrap");
-    if (!yearWrap) return;
+    const yearWrap = row.querySelector(".vd-media-row__year-diff");
 
     if (dbYear === tmdbYear) {
       yearWrap.innerHTML = "";
@@ -167,30 +152,13 @@ class VdMediaList extends HTMLElement {
 
     const mediaId = row.dataset.id;
     yearWrap.innerHTML = `
-      <span style="color:#333;">|</span>
-      <span style="display:inline-flex; align-items:center; gap:0.3rem;">
-        ${dbYear ? `<span style="color:#444; text-decoration:line-through; font-size:0.7rem;">${dbYear}</span>` : ""}
-        <span style="color:#e8c87a; font-size:0.75rem;">${tmdbYear}</span>
-        <button
-          class="vd-year-update-btn"
-          data-id="${mediaId}"
-          data-year="${tmdbYear}"
-          title="Salva anno ${tmdbYear}"
-          style="
-            display:inline-flex; align-items:center; justify-content:center;
-            background:transparent; border:1px solid #8c7a5b;
-            color:#8c7a5b; border-radius:4px;
-            width:16px; height:16px; font-size:0.55rem;
-            cursor:pointer; padding:0;
-            transition: background 0.2s, color 0.2s;
-            flex-shrink:0;
-          "
-          onmouseover="this.style.background='#8c7a5b'; this.style.color='#111';"
-          onmouseout="this.style.background='transparent'; this.style.color='#8c7a5b';"
-        >
-          ${icon("arrow-repeat")}
-        </button>
-      </span>
+      ${dbYear ? `<s>${dbYear}</s>` : ""}
+      <span class="vd-media-row__year-tmdb">${tmdbYear}</span>
+      <button type="button" class="vd-year-update-btn vd-media-row__year-save"
+        data-id="${mediaId}" data-year="${tmdbYear}"
+        title="Salva anno ${tmdbYear}" aria-label="Salva anno ${tmdbYear}">
+        ${icon("arrow-repeat")}
+      </button>
     `;
 
     yearWrap
@@ -198,19 +166,15 @@ class VdMediaList extends HTMLElement {
       .addEventListener("click", async (e) => {
         e.stopPropagation();
         const btn = e.currentTarget;
-        btn.style.pointerEvents = "none";
-        btn.innerHTML = icon("hourglass-split", 'style="font-size:0.5rem;"');
+        if (btn.ariaBusy === "true") return;
+        btn.ariaBusy = "true";
+        setIcon(btn.querySelector("svg"), "hourglass-split");
 
         try {
           await updateMedia(mediaId, { year: tmdbYear });
           row.dataset.year = tmdbYear;
-          const staticYear = row.querySelector(".vd-static-year");
-          if (staticYear) {
-            staticYear.textContent = tmdbYear;
-            yearWrap.innerHTML = "";
-          } else {
-            yearWrap.innerHTML = `<span style="color:#333;">|</span><span>${tmdbYear}</span>`;
-          }
+          row.querySelector(".vd-media-row__year").textContent = tmdbYear;
+          yearWrap.innerHTML = "";
           this.dispatchEvent(
             new CustomEvent("year-mismatch-resolved", {
               detail: { id: mediaId, year: tmdbYear },
@@ -218,8 +182,8 @@ class VdMediaList extends HTMLElement {
             }),
           );
         } catch (err) {
-          btn.style.pointerEvents = "auto";
-          btn.innerHTML = icon("arrow-repeat");
+          btn.ariaBusy = "false";
+          setIcon(btn.querySelector("svg"), "arrow-repeat");
           this.dispatchEvent(
             new CustomEvent("save-error", {
               detail: { error: err },
@@ -313,6 +277,7 @@ class VdMediaList extends HTMLElement {
     // ── RENDER ────────────────────────────────────────────
     const container = this.querySelector("#mediaContainer");
     container.innerHTML = "";
+    this._posterObserver.disconnect();
 
     const typeIcon = {
       film: "film",
@@ -329,7 +294,7 @@ class VdMediaList extends HTMLElement {
 
     if (!sorted.length) {
       container.innerHTML = `
-        <div class="text-center text-secondary py-4">
+        <div class="vd-media-list__message">
           Nessun contenuto trovato
         </div>
       `;
@@ -340,10 +305,7 @@ class VdMediaList extends HTMLElement {
 
     sorted.forEach((item) => {
       const row = document.createElement("div");
-      row.className =
-        "list-group-item d-flex justify-content-between align-items-stretch";
-      row.style.cssText =
-        "background:#141414; color:#eaeaea; border:1px solid #2a2a2a; cursor:pointer; padding:0; gap:0; overflow:hidden;";
+      row.className = "vd-media-row";
       row.dataset.id = item.id;
       row.dataset.title = item.title || "";
       row.dataset.type = item.type || "";
@@ -353,57 +315,39 @@ class VdMediaList extends HTMLElement {
       row.dataset.notes = item.notes || "";
       row.dataset.visto_il = item.visto_il || "";
 
+      const title = escapeHtml(item.title);
+      const typeSymbol = icon(typeIcon[item.type] || "grid");
+
       row.innerHTML = `
-        <!-- POSTER -->
-        <div class="vd-poster-wrap" style="
-          flex-shrink:0; width:44px; align-self:stretch;
-          overflow:hidden; background:#1e1e1e; position:relative;
-        ">
-          <div class="vd-poster-placeholder" style="
-            width:100%; height:100%;
-            display:flex; align-items:center; justify-content:center;
-            color:#333; font-size:0.75rem;
-          ">
-            ${icon(typeIcon[item.type] || "grid")}
+        <div class="vd-media-row__poster">
+          ${typeSymbol}
+          <img class="vd-poster-img" data-title="${title}" data-type="${escapeHtml(item.type)}" alt="" />
+        </div>
+
+        <div class="vd-media-row__info">
+          <button type="button" class="vd-media-row__title" aria-label="Modifica ${title}">${title}</button>
+          <!-- voto nostro, voto TMDB, tipo, anno, anno diverso su TMDB -->
+          <div class="vd-media-row__line">
+            <span>${item.rating ? `⭐ ${escapeHtml(item.rating)}` : ""}</span>
+            <span class="vd-media-row__tmdb"></span>
+            <span>${typeSymbol} ${escapeHtml(item.type)}</span>
+            <span class="vd-media-row__year">${item.year ? escapeHtml(item.year) : ""}</span>
+            <span class="vd-media-row__year-diff"></span>
           </div>
-          <img
-            class="vd-poster-img"
-            data-title="${escapeHtml(item.title)}"
-            data-type="${escapeHtml(item.type)}"
-            src="" alt=""
-            style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.3s ease;"
-          />
+          <!-- stato, visto il -->
+          <div class="vd-media-row__line">
+            <span class="${item.status === "completed" ? "vd-media-row__seen" : ""}">${icon(statusIcon[item.status] || "circle")} ${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span>
+            <span class="vd-media-row__seen">${item.visto_il ? `${icon("eye-fill")} ${escapeHtml(this._formatVistoIl(item.visto_il))}` : ""}</span>
+          </div>
         </div>
 
-        <!-- INFO -->
-        <div style="flex:1; min-width:0; padding:0.4rem 0.5rem; display:flex; flex-direction:column; justify-content:center;">
-          <button type="button" class="vd-media-row__title" aria-label="Modifica ${escapeHtml(item.title)}">${escapeHtml(item.title)}</button>
-          <small style="display:flex; flex-direction:column; gap:0.15rem;">
-            <!-- RIGA 1: rating nostro + tmdb + tipo + anno -->
-            <span style="color:#888; font-size:0.75rem; display:flex; align-items:center; gap:0.35rem; overflow:hidden;">
-              <span class="vd-rating-wrap" style="display:inline-flex; align-items:center; gap:0.3rem;">
-                ${item.rating ? `<span>⭐ ${escapeHtml(item.rating)}</span><span style="color:#333;">·</span>` : ""}
-              </span>
-              <span>${icon(typeIcon[item.type] || "grid")} ${escapeHtml(item.type)}</span>
-              ${item.year ? `<span style="color:#333;">|</span><span class="vd-static-year">${escapeHtml(item.year)}</span>` : ""}
-              <span class="vd-year-wrap" style="display:inline-flex; align-items:center; gap:0.3rem;"></span>
-            </span>
-            <!-- RIGA 2: status + visto il -->
-            <span style="color:#888; font-size:0.72rem; display:flex; align-items:center; gap:0.35rem;">
-              <span>${icon(statusIcon[item.status] || "circle")} <span style="${item.status === "completed" ? "color:#5a8a5a;" : ""}">${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span></span>
-              ${item.visto_il ? `<span style="color:#333;">|</span>${icon("eye-fill", 'style="color:#5a8a5a; font-size:0.6rem;"')}<span style="color:#5a8a5a; font-size:0.7rem;">${escapeHtml(this._formatVistoIl(item.visto_il))}</span>` : ""}
-            </span>
-          </small>
-        </div>
-
-        <!-- ACTIONS -->
-        <div class="d-flex align-items-center gap-2" style="flex-shrink:0; padding:0 0.5rem;">
-          <button type="button" class="info-btn vd-media-row__action" aria-label="Informazioni su ${escapeHtml(item.title)}"
-            data-id="${item.id}" data-title="${escapeHtml(item.title)}">
+        <div class="vd-media-row__actions">
+          <button type="button" class="info-btn vd-media-row__action" aria-label="Informazioni su ${title}"
+            data-id="${item.id}" data-title="${title}">
             ${icon("info-circle")}
           </button>
-          <button type="button" class="delete-btn vd-media-row__action vd-media-row__action--danger" aria-label="Elimina ${escapeHtml(item.title)}"
-            data-id="${item.id}" data-title="${escapeHtml(item.title)}"
+          <button type="button" class="delete-btn vd-media-row__action vd-media-row__action--danger" aria-label="Elimina ${title}"
+            data-id="${item.id}" data-title="${title}"
             data-type="${escapeHtml(item.type)}" data-year="${escapeHtml(item.year)}" data-status="${escapeHtml(item.status)}">
             ${icon("trash")}
           </button>
@@ -418,69 +362,42 @@ class VdMediaList extends HTMLElement {
     container.querySelectorAll(".vd-poster-img").forEach((img) => {
       this._posterObserver.observe(img);
     });
-
-    this.attachEvents();
   }
 
-  attachEvents() {
-    const container = this.querySelector("#mediaContainer");
+  // Un solo ascoltatore sull'elenco, anche se le righe vengono ricreate
+  _attachEvents() {
+    const emit = (name, detail) =>
+      this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true }));
 
-    container.querySelectorAll(".list-group-item").forEach((row) => {
-      row.addEventListener("click", (e) => {
-        if (e.target.closest(".delete-btn")) return;
-        if (e.target.closest(".info-btn")) return;
-        if (e.target.closest(".vd-year-update-btn")) return;
+    this.querySelector("#mediaContainer").addEventListener("click", (e) => {
+      const row = e.target.closest(".vd-media-row");
+      if (!row || e.target.closest(".vd-year-update-btn")) return;
 
-        this.dispatchEvent(
-          new CustomEvent("open-edit-modal", {
-            detail: {
-              id: row.dataset.id,
-              title: row.dataset.title,
-              type: row.dataset.type,
-              status: row.dataset.status,
-              year: row.dataset.year || null,
-              rating: row.dataset.rating || null,
-              notes: row.dataset.notes || null,
-              visto_il: row.dataset.visto_il || null,
-            },
-            bubbles: true,
-          }),
-        );
-      });
-    });
+      const del = e.target.closest(".delete-btn");
+      if (del) {
+        const { id, title, type, year, status } = del.dataset;
+        emit("delete-media-request", { id, title, type, year, status });
+        return;
+      }
 
-    container.querySelectorAll(".delete-btn").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        this.dispatchEvent(
-          new CustomEvent("delete-media-request", {
-            detail: {
-              id: btn.dataset.id,
-              title: btn.dataset.title,
-              type: btn.dataset.type,
-              year: btn.dataset.year,
-              status: btn.dataset.status,
-            },
-            bubbles: true,
-          }),
-        );
-      });
-    });
+      const info = e.target.closest(".info-btn");
+      if (info) {
+        const { id, title } = info.dataset;
+        emit("open-info-modal", { id, title, type: row.dataset.type });
+        return;
+      }
 
-    container.querySelectorAll(".info-btn").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const row = btn.closest(".list-group-item");
-        this.dispatchEvent(
-          new CustomEvent("open-info-modal", {
-            detail: {
-              id: btn.dataset.id,
-              title: btn.dataset.title,
-              type: row?.dataset.type,
-            },
-            bubbles: true,
-          }),
-        );
+      const { id, title, type, status, year, rating, notes, visto_il } =
+        row.dataset;
+      emit("open-edit-modal", {
+        id,
+        title,
+        type,
+        status,
+        year: year || null,
+        rating: rating || null,
+        notes: notes || null,
+        visto_il: visto_il || null,
       });
     });
   }

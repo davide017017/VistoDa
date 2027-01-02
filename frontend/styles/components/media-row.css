@@ -1,4 +1,121 @@
-/* Per ora solo titolo e azioni: il resto della riga arriva col passo 7 */
+/* Una riga dell'elenco. Fuori schermo il browser non la disegna:
+   con centinaia di titoli la ricerca resta veloce */
+.vd-media-row {
+  display: flex;
+  overflow: hidden;
+  border-top: 1px solid var(--vd-color-border);
+  cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4.75rem;
+}
+
+.vd-media-row:first-child {
+  border-top: 0;
+}
+
+.vd-media-row__poster {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  color: var(--vd-color-text-muted);
+  background-color: var(--vd-color-surface-raised);
+}
+
+.vd-media-row__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--vd-duration-slow) ease;
+}
+
+.vd-media-row__poster--loaded img {
+  opacity: 1;
+}
+
+.vd-media-row__info {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--vd-space-2);
+}
+
+/* I dati vanno a capo interi. La linea che li separa sta a sinistra di ognuno:
+   a inizio riga finisce fuori dal bordo e viene tagliata */
+.vd-media-row__line {
+  --vd-gap: var(--vd-space-2);
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--vd-gap));
+  clip-path: inset(-0.75rem -100vw -0.75rem var(--vd-gap));
+  font-size: var(--vd-text-xs);
+  color: var(--vd-color-text-muted);
+}
+
+/* L'area di tocco del pulsante dell'anno sta sopra la linea seguente */
+.vd-media-row__line:has(.vd-media-row__year-save) {
+  z-index: 1;
+}
+
+.vd-media-row__line > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vd-space-1);
+  padding-inline: var(--vd-gap);
+  background: linear-gradient(var(--vd-color-border), var(--vd-color-border))
+    no-repeat left / 1px 0.75rem;
+  white-space: nowrap;
+}
+
+.vd-media-row__line > span:empty {
+  display: none;
+}
+
+.vd-media-row__tmdb {
+  color: var(--vd-color-tmdb);
+}
+
+.vd-media-row__seen {
+  color: var(--vd-color-success);
+}
+
+.vd-media-row__year-tmdb {
+  color: var(--vd-color-highlight);
+}
+
+.vd-media-row__year-save {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--vd-color-gold);
+  border-radius: var(--vd-radius-sm);
+  color: var(--vd-color-gold-text);
+  background: none;
+}
+
+.vd-media-row__year-save::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+
+.vd-media-row__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--vd-space-2);
+  padding-inline: var(--vd-space-2);
+}
+
 .vd-media-row__title {
   display: block;
   max-width: 100%;
