@@ -2,7 +2,6 @@
 .vd-filters {
   display: grid;
   gap: var(--vd-space-3);
-  margin-block: var(--vd-space-3);
 }
 
 .vd-filters__row {

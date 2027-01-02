@@ -1,7 +1,7 @@
 # Stili di VistoDa
 
-CSS puro: nessun framework e nessuna compilazione. Splash e login usano solo questi
-file; la home usa ancora Bootstrap e viene migrata un pezzo alla volta.
+CSS puro: nessun framework, nessun CDN e nessuna compilazione. Tutte le pagine usano
+solo questi file.
 
 ## Struttura
 
@@ -10,8 +10,6 @@ file; la home usa ancora Bootstrap e viene migrata un pezzo alla volta.
 | `base/`       | `tokens.css` (variabili), `reset.css`, `typography.css`, `focus.css`        |
 | `components/` | Un file per componente riutilizzabile                                       |
 | `pages/`      | Un file per pagina: solo disposizione e spazi, non l'aspetto dei componenti |
-
-Finché c'è Bootstrap, la home non carica `reset.css` e `typography.css`.
 
 ## Icone, notifica e finestre
 
@@ -36,8 +34,12 @@ da `shared/icon.js`. In HTML:
   `tokens.css`. Altrove si usa `var(--vd-…)`.
 - **Dimensione:** un file, una responsabilità, indicativamente sotto le 150 righe.
 - **Ordine nell'`<head>`:** base, componenti, pagina. Solo i file usati, senza `@import`.
-- **Evitare:** `!important`, `style="…"` (salvo passare una variabile calcolata), selettori per id e, finché c'è Bootstrap,
-  `@layer` (gli stili di Bootstrap, fuori dai layer, vincerebbero sui nostri).
+- **Evitare:** `!important`, selettori per id e stili scritti in HTML o JavaScript, salvo
+  passare un valore calcolato con una variabile, per esempio `--vd-tool-progress`.
+- **Stati:** con attributi (`aria-pressed`, `aria-disabled`, `aria-busy`, `data-state`,
+  `hidden`), non con stili scritti dal JavaScript.
+- **Precedenze:** a parità di specificità vince il file collegato dopo. Se un componente
+  ne modifica un altro, il selettore include il proprio blocco: `.vd-counter .vd-counter__input`.
 - **Schermi:** prima il telefono, poi `@media (min-width: 48rem)`.
 - **Accessibilità:** testo almeno 4,5:1, aree di tocco di `--vd-touch` (44 px), focus
   visibile. Le durate usano `--vd-duration-*`, che si azzerano con il movimento ridotto.

@@ -129,12 +129,12 @@ class VdMediaList extends HTMLElement {
   }
 
   _renderTmdbRating(row, tmdbRating) {
-    row.querySelector(".vd-media-row__tmdb").innerHTML =
+    row.querySelector(".vd-media-meta__tmdb").innerHTML =
       `${icon("camera-video")} ${escapeHtml(tmdbRating)}`;
   }
 
   _renderYearDiff(row, dbYear, tmdbYear) {
-    const yearWrap = row.querySelector(".vd-media-row__year-diff");
+    const yearWrap = row.querySelector(".vd-media-meta__year-diff");
 
     if (dbYear === tmdbYear) {
       yearWrap.innerHTML = "";
@@ -153,8 +153,8 @@ class VdMediaList extends HTMLElement {
     const mediaId = row.dataset.id;
     yearWrap.innerHTML = `
       ${dbYear ? `<s>${dbYear}</s>` : ""}
-      <span class="vd-media-row__year-tmdb">${tmdbYear}</span>
-      <button type="button" class="vd-year-update-btn vd-media-row__year-save"
+      <span class="vd-media-meta__year-tmdb">${tmdbYear}</span>
+      <button type="button" class="vd-year-update-btn vd-media-meta__year-save"
         data-id="${mediaId}" data-year="${tmdbYear}"
         title="Salva anno ${tmdbYear}" aria-label="Salva anno ${tmdbYear}">
         ${icon("arrow-repeat")}
@@ -173,7 +173,7 @@ class VdMediaList extends HTMLElement {
         try {
           await updateMedia(mediaId, { year: tmdbYear });
           row.dataset.year = tmdbYear;
-          row.querySelector(".vd-media-row__year").textContent = tmdbYear;
+          row.querySelector(".vd-media-meta__year").textContent = tmdbYear;
           yearWrap.innerHTML = "";
           this.dispatchEvent(
             new CustomEvent("year-mismatch-resolved", {
@@ -327,17 +327,17 @@ class VdMediaList extends HTMLElement {
         <div class="vd-media-row__info">
           <button type="button" class="vd-media-row__title" aria-label="Modifica ${title}">${title}</button>
           <!-- voto nostro, voto TMDB, tipo, anno, anno diverso su TMDB -->
-          <div class="vd-media-row__line">
+          <div class="vd-media-meta">
             <span>${item.rating ? `⭐ ${escapeHtml(item.rating)}` : ""}</span>
-            <span class="vd-media-row__tmdb"></span>
+            <span class="vd-media-meta__tmdb"></span>
             <span>${typeSymbol} ${escapeHtml(item.type)}</span>
-            <span class="vd-media-row__year">${item.year ? escapeHtml(item.year) : ""}</span>
-            <span class="vd-media-row__year-diff"></span>
+            <span class="vd-media-meta__year">${item.year ? escapeHtml(item.year) : ""}</span>
+            <span class="vd-media-meta__year-diff"></span>
           </div>
           <!-- stato, visto il -->
-          <div class="vd-media-row__line">
-            <span class="${item.status === "completed" ? "vd-media-row__seen" : ""}">${icon(statusIcon[item.status] || "circle")} ${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span>
-            <span class="vd-media-row__seen">${item.visto_il ? `${icon("eye-fill")} ${escapeHtml(this._formatVistoIl(item.visto_il))}` : ""}</span>
+          <div class="vd-media-meta">
+            <span class="${item.status === "completed" ? "vd-media-meta__seen" : ""}">${icon(statusIcon[item.status] || "circle")} ${escapeHtml(STATUS_LABELS[item.status] ?? item.status)}</span>
+            <span class="vd-media-meta__seen">${item.visto_il ? `${icon("eye-fill")} ${escapeHtml(this._formatVistoIl(item.visto_il))}` : ""}</span>
           </div>
         </div>
 

@@ -4,7 +4,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--vd-space-2);
-  margin-bottom: var(--vd-space-4);
   padding: var(--vd-space-2);
   border: 1px solid var(--vd-color-border);
   border-radius: var(--vd-radius-md);

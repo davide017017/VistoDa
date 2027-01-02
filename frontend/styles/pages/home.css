@@ -1,6 +1,18 @@
-/* I pulsanti di servizio sopra l'intestazione */
-vd-sync-button,
-vd-tmdb-check-button {
+.vd-home {
+  max-width: 71.25rem;
+  margin-inline: auto;
+  padding: var(--vd-space-5) var(--vd-space-3);
+}
+
+.vd-home > vd-sync-button,
+.vd-home > vd-tmdb-check-button,
+.vd-home > vd-header,
+.vd-home > vd-create-button,
+.vd-home > vd-filters {
   display: block;
   margin-bottom: var(--vd-space-3);
+}
+
+.vd-home > vd-header {
+  margin-bottom: var(--vd-space-4);
 }

@@ -9,7 +9,7 @@ Live: [vistoda.netlify.app](https://vistoda.netlify.app/) (use "Accedi come Demo
 ## Stack
 
 - Backend: Python, FastAPI, SQLAlchemy, PostgreSQL, JWT
-- Frontend: vanilla JavaScript (ES modules, Web Components), Bootstrap 5
+- Frontend: vanilla JavaScript (ES modules, Web Components), plain CSS
 - Hosting: Netlify (frontend), Render (backend)
 - Movie data: TMDB API
 
