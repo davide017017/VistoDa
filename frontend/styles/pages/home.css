@@ -16,3 +16,8 @@
 .vd-home > vd-header {
   margin-bottom: var(--vd-space-4);
 }
+
+/* Nella demo non si può salvare */
+[data-demo] .vd-edit-only {
+  display: none;
+}

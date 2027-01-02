@@ -1,0 +1,107 @@
+/* Ricerca su TMDB (VdTmdbPicker) e titolo collegato nel modulo */
+.vd-picker__form {
+  display: flex;
+  gap: var(--vd-space-2);
+  margin-bottom: var(--vd-space-3);
+}
+
+.vd-picker__form .vd-field__control {
+  min-width: 0;
+}
+
+.vd-picker__list {
+  display: grid;
+  gap: var(--vd-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vd-picker__item {
+  display: flex;
+  align-items: center;
+  gap: var(--vd-space-3);
+  width: 100%;
+  padding: var(--vd-space-2);
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-sm);
+  text-align: left;
+  background-color: var(--vd-color-bg);
+}
+
+.vd-picker__item:hover {
+  border-color: var(--vd-color-gold);
+}
+
+.vd-picker__poster {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--vd-radius-sm);
+  color: var(--vd-color-text-muted);
+  background-color: var(--vd-color-surface-raised);
+}
+
+.vd-picker__title {
+  display: block;
+  color: var(--vd-color-gold-light);
+  overflow-wrap: anywhere;
+}
+
+.vd-picker__meta {
+  font-size: var(--vd-text-xs);
+  color: var(--vd-color-text-muted);
+}
+
+.vd-picker__status {
+  display: grid;
+  justify-items: center;
+  gap: var(--vd-space-3);
+  padding: var(--vd-space-5) 0;
+  font-size: var(--vd-text-sm);
+  text-align: center;
+  color: var(--vd-color-text-muted);
+}
+
+.vd-picker__confirm {
+  text-align: center;
+}
+
+.vd-picker__changes {
+  margin: 0 0 var(--vd-space-3);
+}
+
+.vd-picker__changes dt {
+  font-size: var(--vd-text-xs);
+  color: var(--vd-color-text-muted);
+}
+
+.vd-picker__changes dd {
+  margin: 0 0 var(--vd-space-3);
+  overflow-wrap: anywhere;
+}
+
+.vd-picker__changes .vd-picker__new {
+  color: var(--vd-color-gold-light);
+}
+
+/* Nel modulo, sotto al campo del titolo */
+.vd-picker__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--vd-space-2);
+  margin-top: var(--vd-space-2);
+}
+
+.vd-picker__linked {
+  flex-basis: 100%;
+  font-size: var(--vd-text-sm);
+  text-align: center;
+  color: var(--vd-color-success);
+  overflow-wrap: anywhere;
+}

@@ -99,6 +99,7 @@ async function loadPage() {
   try {
     currentUser = await fetchCurrentUser();
     document.querySelector("vd-header").setUser(currentUser);
+    document.body.toggleAttribute("data-demo", currentUser.is_demo);
     await loadMedia();
   } catch (err) {
     document
@@ -190,6 +191,31 @@ function init() {
 
   document.addEventListener("open-edit-modal", (e) => {
     mediaModal.openEdit(e.detail);
+  });
+
+  // Da Info o dal report: cambia la scheda TMDB di un titolo già inserito
+  document.addEventListener("choose-tmdb", (e) => {
+    const item = allMedia.find((m) => String(m.id) === String(e.detail.id));
+    if (!item) return;
+    document.querySelector("vd-tmdb-picker").open(item, {
+      save: async (choice) => {
+        try {
+          await updateMedia(item.id, choice);
+          return true;
+        } catch (err) {
+          showSaveError(err, "Non salvato. ");
+          return false;
+        }
+      },
+      onPick: (choice) => {
+        document.dispatchEvent(
+          new CustomEvent("media-relinked", {
+            detail: { id: item.id, ...choice },
+          }),
+        );
+        reloadAfterSave("Scheda TMDB aggiornata");
+      },
+    });
   });
 
   const nickModal = document.querySelector("vd-nick-name-modal");

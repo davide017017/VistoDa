@@ -4,9 +4,6 @@ import { fetchTmdbInfo } from "../../shared/infoService.js";
 import { STATUS_LABELS } from "../../shared/labels.js";
 import { updateMedia } from "../services/mediaService.js";
 
-// Cache in memoria: "title::type" → { posterUrl, year, rating } | null
-const posterCache = new Map();
-
 class VdMediaList extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
@@ -28,30 +25,12 @@ class VdMediaList extends HTMLElement {
   }
 
   async _loadPosterAndYear(img) {
-    const { title, type } = img.dataset;
-    const cacheKey = `${title}::${type}`;
-
-    let info;
-    if (posterCache.has(cacheKey)) {
-      info = posterCache.get(cacheKey);
-    } else {
-      const result = await fetchTmdbInfo({ title, type });
-      info = result
-        ? {
-            posterUrl: result.posterUrl || null,
-            year: result.year || null,
-            rating: result.rating || null,
-          }
-        : null;
-      posterCache.set(cacheKey, info);
-    }
-
+    const row = img.closest(".vd-media-row");
+    // Se TMDB non risponde la riga resta senza locandina
+    const info = await fetchTmdbInfo(row.dataset).catch(() => null);
     if (!info) return;
 
     if (info.posterUrl) this._showPoster(img, info.posterUrl);
-
-    const row = img.closest(".vd-media-row");
-    if (!row) return;
 
     if (info.year) {
       const dbYear = parseInt(row.dataset.year) || null;
@@ -60,42 +39,24 @@ class VdMediaList extends HTMLElement {
 
     if (info.rating) {
       this._renderTmdbRating(row, info.rating);
-      this.dispatchEvent(
-        new CustomEvent("tmdb-rating-loaded", {
-          detail: { id: row.dataset.id, tmdbRating: info.rating },
-          bubbles: true,
-        }),
-      );
+      this._emitRating(row.dataset.id, info.rating);
     }
   }
 
   async fetchAllTmdbInfo(items) {
     await Promise.all(
       items.map(async (item) => {
-        const cacheKey = `${item.title}::${item.type}`;
-        if (!posterCache.has(cacheKey)) {
-          const result = await fetchTmdbInfo({
-            title: item.title,
-            type: item.type,
-          });
-          const info = result
-            ? {
-                posterUrl: result.posterUrl || null,
-                year: result.year || null,
-                rating: result.rating || null,
-              }
-            : null;
-          posterCache.set(cacheKey, info);
-        }
-        const info = posterCache.get(cacheKey);
-        if (info?.rating) {
-          this.dispatchEvent(
-            new CustomEvent("tmdb-rating-loaded", {
-              detail: { id: item.id, tmdbRating: info.rating },
-              bubbles: true,
-            }),
-          );
-        }
+        const info = await fetchTmdbInfo(item).catch(() => null);
+        if (info?.rating) this._emitRating(item.id, info.rating);
+      }),
+    );
+  }
+
+  _emitRating(id, tmdbRating) {
+    this.dispatchEvent(
+      new CustomEvent("tmdb-rating-loaded", {
+        detail: { id, tmdbRating },
+        bubbles: true,
       }),
     );
   }
@@ -154,7 +115,7 @@ class VdMediaList extends HTMLElement {
     yearWrap.innerHTML = `
       ${dbYear ? `<s>${dbYear}</s>` : ""}
       <span class="vd-media-meta__year-tmdb">${tmdbYear}</span>
-      <button type="button" class="vd-year-update-btn vd-media-meta__year-save"
+      <button type="button" class="vd-year-update-btn vd-media-meta__year-save vd-edit-only"
         data-id="${mediaId}" data-year="${tmdbYear}"
         title="Salva anno ${tmdbYear}" aria-label="Salva anno ${tmdbYear}">
         ${icon("arrow-repeat")}
@@ -314,6 +275,8 @@ class VdMediaList extends HTMLElement {
       row.dataset.rating = item.rating || "";
       row.dataset.notes = item.notes || "";
       row.dataset.visto_il = item.visto_il || "";
+      row.dataset.tmdb_id = item.tmdb_id || "";
+      row.dataset.tmdb_type = item.tmdb_type || "";
 
       const title = escapeHtml(item.title);
       const typeSymbol = icon(typeIcon[item.type] || "grid");
@@ -382,13 +345,23 @@ class VdMediaList extends HTMLElement {
 
       const info = e.target.closest(".info-btn");
       if (info) {
-        const { id, title } = info.dataset;
-        emit("open-info-modal", { id, title, type: row.dataset.type });
+        const { id, title, type, year, tmdb_id, tmdb_type } = row.dataset;
+        emit("open-info-modal", { id, title, type, year, tmdb_id, tmdb_type });
         return;
       }
 
-      const { id, title, type, status, year, rating, notes, visto_il } =
-        row.dataset;
+      const {
+        id,
+        title,
+        type,
+        status,
+        year,
+        rating,
+        notes,
+        visto_il,
+        tmdb_id,
+        tmdb_type,
+      } = row.dataset;
       emit("open-edit-modal", {
         id,
         title,
@@ -398,6 +371,8 @@ class VdMediaList extends HTMLElement {
         rating: rating || null,
         notes: notes || null,
         visto_il: visto_il || null,
+        tmdb_id: Number(tmdb_id) || null,
+        tmdb_type: tmdb_type || null,
       });
     });
   }

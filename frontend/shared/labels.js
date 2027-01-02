@@ -4,3 +4,5 @@ export const STATUS_LABELS = {
   watching: "In corso",
   recommended: "Consigliati",
 };
+
+export const TMDB_TYPE_LABELS = { movie: "Film", tv: "Serie" };

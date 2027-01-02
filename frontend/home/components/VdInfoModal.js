@@ -16,6 +16,7 @@ class VdInfoModal extends HTMLElement {
           </header>
           <div class="vd-dialog__body" id="vd-info-body" aria-live="polite"></div>
           <footer class="vd-dialog__footer">
+            <button type="button" class="vd-button vd-button--outline vd-button--small vd-edit-only" id="vd-info-change">Non è questo? Cambia</button>
             <button type="button" class="vd-button vd-button--neutral" data-dialog-close>Chiudi</button>
           </footer>
         </div>
@@ -25,18 +26,37 @@ class VdInfoModal extends HTMLElement {
     const dialog = this.querySelector("#infoModal");
     setupDialog(dialog);
 
-    let lastRequest = 0;
-
-    document.addEventListener("open-info-modal", async (e) => {
-      const request = ++lastRequest;
-      const { title, type } = e.detail;
-      this.querySelector("#vd-info-header-title").textContent = title;
-      this._showStatus('<span class="vd-spinner"></span>', "Ricerca...");
+    this._request = 0;
+    document.addEventListener("open-info-modal", (e) => {
       openDialog(dialog);
-
-      const info = await fetchTmdbInfo({ title, type });
-      if (request === lastRequest) this._showResult(info);
+      this._load(e.detail);
     });
+    // Scelta un'altra scheda: la finestra, se è ancora aperta, si aggiorna
+    document.addEventListener("media-relinked", (e) => {
+      if (dialog.open && String(e.detail.id) === String(this._item.id)) {
+        this._load({ ...this._item, ...e.detail });
+      }
+    });
+    this.querySelector("#vd-info-change").addEventListener("click", () =>
+      document.dispatchEvent(
+        new CustomEvent("choose-tmdb", { detail: { id: this._item.id } }),
+      ),
+    );
+  }
+
+  async _load(item) {
+    this._item = item;
+    const request = ++this._request;
+    this.querySelector("#vd-info-header-title").textContent = item.title;
+    this._showStatus('<span class="vd-spinner"></span>', "Ricerca...");
+    try {
+      const info = await fetchTmdbInfo(item);
+      if (request === this._request) this._showResult(info);
+    } catch {
+      if (request === this._request) {
+        this._showStatus(icon("exclamation-triangle"), "TMDB non risponde");
+      }
+    }
   }
 
   _showStatus(symbol, text) {

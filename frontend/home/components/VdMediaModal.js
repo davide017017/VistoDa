@@ -1,6 +1,7 @@
 import { openDialog, setupDialog } from "../../shared/dialog.js";
 import { icon } from "../../shared/icon.js";
-import { STATUS_LABELS } from "../../shared/labels.js";
+import { fetchTmdbInfo } from "../../shared/infoService.js";
+import { STATUS_LABELS, TMDB_TYPE_LABELS } from "../../shared/labels.js";
 
 class VdMediaModal extends HTMLElement {
   connectedCallback() {
@@ -22,6 +23,11 @@ class VdMediaModal extends HTMLElement {
                 <label for="mediaTitle" class="vd-field__label vd-field__label--caps">Titolo</label>
                 <input id="mediaTitle" class="vd-field__control vd-field__control--outlined" placeholder="Es. Inception" aria-describedby="mediaTitleError" />
                 <p class="vd-field__error" id="mediaTitleError" hidden></p>
+                <div class="vd-picker__link vd-edit-only">
+                  <span class="vd-picker__linked" id="tmdbLinked" hidden></span>
+                  <button type="button" class="vd-button vd-button--outline vd-button--small" id="tmdbSearch"></button>
+                  <button type="button" class="vd-button vd-button--neutral" id="tmdbUnlink" hidden>Scollega</button>
+                </div>
               </div>
 
               <div role="group" aria-labelledby="mediaTypeLabel" aria-describedby="mediaTypeError">
@@ -132,6 +138,14 @@ class VdMediaModal extends HTMLElement {
     this._selectedType = null;
     this._selectedStatus = null;
     this._saving = false;
+    this._setLink(null);
+    this.querySelector("#tmdbSearch").addEventListener("click", () =>
+      this._searchTmdb(),
+    );
+    this.querySelector("#tmdbUnlink").addEventListener("click", () => {
+      this._setLink(null);
+      this.querySelector("#tmdbSearch").focus();
+    });
 
     const handlePills = (containerId, errorId, setter) => {
       this.querySelectorAll(`#${containerId} .vd-pill`).forEach((btn) => {
@@ -278,6 +292,8 @@ class VdMediaModal extends HTMLElement {
         rating: rating ? parseFloat(rating) : null,
         notes,
         visto_il,
+        tmdb_id: this._link?.tmdb_id ?? null,
+        tmdb_type: this._link?.tmdb_type ?? null,
       };
 
       this._setSaving(true);
@@ -293,6 +309,53 @@ class VdMediaModal extends HTMLElement {
         );
       }
     });
+  }
+
+  // Collegamento a TMDB: { tmdb_id, tmdb_type }, oppure null
+  _setLink(link, title = "", year = null) {
+    this._link = link;
+    const linked = this.querySelector("#tmdbLinked");
+    linked.hidden = !link;
+    linked.textContent = link
+      ? "Collegato a: " +
+        [title, year, TMDB_TYPE_LABELS[link.tmdb_type]].filter(Boolean).join(" · ")
+      : "";
+    this.querySelector("#tmdbUnlink").hidden = !link;
+    this.querySelector("#tmdbSearch").textContent = link
+      ? "Cambia"
+      : "Cerca su TMDB";
+  }
+
+  // Il nome della scheda collegata non è nel database: lo dà TMDB
+  async _loadLink({ tmdb_id, tmdb_type }) {
+    if (!tmdb_id) return;
+    const link = { tmdb_id, tmdb_type };
+    this._setLink(link, "scheda TMDB");
+    const info = await fetchTmdbInfo(link).catch(() => null);
+    if (info && this._link === link) this._setLink(link, info.title, info.year);
+  }
+
+  _searchTmdb() {
+    const title = this.querySelector("#mediaTitle");
+    const year = this.querySelector("#mediaYear");
+    document.querySelector("vd-tmdb-picker").open(
+      {
+        title: title.value.trim(),
+        type: this._selectedType,
+        year: parseInt(year.value) || null,
+      },
+      {
+        onPick: (choice) => {
+          title.value = choice.title;
+          year.value = choice.year ?? "";
+          this._setError("mediaTitleError", "");
+          this._refreshCounters();
+          this.querySelector("#advanced").open = Boolean(choice.year);
+          const { tmdb_id, tmdb_type } = choice;
+          this._setLink({ tmdb_id, tmdb_type }, choice.title, choice.year);
+        },
+      },
+    );
   }
 
   _setSaving(saving) {
@@ -357,6 +420,7 @@ class VdMediaModal extends HTMLElement {
     ].forEach((id) => {
       this.querySelector(id).value = "";
     });
+    this._setLink(null);
     this._selectedType = null;
     this._selectedStatus = null;
     this._selectPill("mediaTypePills", null);
@@ -412,6 +476,7 @@ class VdMediaModal extends HTMLElement {
     );
     if (typeBtn) this._selectPill("mediaTypePills", typeBtn);
     if (statusBtn) this._selectPill("mediaStatusPills", statusBtn);
+    this._loadLink(item);
     this._open();
   }
 
