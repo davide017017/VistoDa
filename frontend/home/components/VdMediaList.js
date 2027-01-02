@@ -377,9 +377,7 @@ class VdMediaList extends HTMLElement {
 
         <!-- INFO -->
         <div style="flex:1; min-width:0; padding:0.4rem 0.5rem; display:flex; flex-direction:column; justify-content:center;">
-          <div style="font-weight:600; color:#e6d5b8; font-size:0.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            ${escapeHtml(item.title)}
-          </div>
+          <button type="button" class="vd-media-row__title" aria-label="Modifica ${escapeHtml(item.title)}">${escapeHtml(item.title)}</button>
           <small style="display:flex; flex-direction:column; gap:0.15rem;">
             <!-- RIGA 1: rating nostro + tmdb + tipo + anno -->
             <span style="color:#888; font-size:0.75rem; display:flex; align-items:center; gap:0.35rem; overflow:hidden;">
@@ -400,20 +398,15 @@ class VdMediaList extends HTMLElement {
 
         <!-- ACTIONS -->
         <div class="d-flex align-items-center gap-2" style="flex-shrink:0; padding:0 0.5rem;">
-          <div class="info-btn" data-id="${item.id}" data-title="${escapeHtml(item.title)}"
-            style="cursor:pointer; font-size:1.1rem; color:#6c757d; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:0.2s;"
-            onmouseover="this.style.background='#6c757d'; this.style.color='#fff';"
-            onmouseout="this.style.background='transparent'; this.style.color='#6c757d';">
+          <button type="button" class="info-btn vd-media-row__action" aria-label="Informazioni su ${escapeHtml(item.title)}"
+            data-id="${item.id}" data-title="${escapeHtml(item.title)}">
             ${icon("info-circle")}
-          </div>
-          <div class="delete-btn"
+          </button>
+          <button type="button" class="delete-btn vd-media-row__action vd-media-row__action--danger" aria-label="Elimina ${escapeHtml(item.title)}"
             data-id="${item.id}" data-title="${escapeHtml(item.title)}"
-            data-type="${escapeHtml(item.type)}" data-year="${escapeHtml(item.year)}" data-status="${escapeHtml(item.status)}"
-            style="cursor:pointer; font-size:1.1rem; color:#dc3545; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:0.2s;"
-            onmouseover="this.style.background='#dc3545'; this.style.color='#fff';"
-            onmouseout="this.style.background='transparent'; this.style.color='#dc3545';">
+            data-type="${escapeHtml(item.type)}" data-year="${escapeHtml(item.year)}" data-status="${escapeHtml(item.status)}">
             ${icon("trash")}
-          </div>
+          </button>
         </div>
       `;
 

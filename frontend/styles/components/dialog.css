@@ -1,0 +1,116 @@
+/* Finestra (shared/dialog.js). Struttura:
+   dialog.vd-dialog > .vd-dialog__panel > __header, __body, __footer */
+.vd-dialog {
+  width: calc(100% - 2 * var(--vd-space-2));
+  max-width: 27.5rem;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible; /* altrimenti taglia l'ombra del pannello */
+  border: 0;
+  color: var(--vd-color-text);
+  background: none;
+  opacity: 0;
+  transform: translateY(-1.5rem);
+  transition:
+    opacity var(--vd-duration-fast) ease,
+    transform var(--vd-duration-fast) ease,
+    overlay var(--vd-duration-fast) allow-discrete,
+    display var(--vd-duration-fast) allow-discrete;
+}
+
+.vd-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.vd-dialog::backdrop {
+  background-color: var(--vd-color-backdrop);
+  opacity: 0;
+  transition:
+    opacity var(--vd-duration-fast) ease,
+    overlay var(--vd-duration-fast) allow-discrete,
+    display var(--vd-duration-fast) allow-discrete;
+}
+
+.vd-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .vd-dialog[open] {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+
+  .vd-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.vd-dialog--narrow {
+  max-width: 25rem;
+}
+
+.vd-dialog--wide {
+  max-width: 31.25rem;
+}
+
+.vd-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2 * var(--vd-space-2));
+  max-height: calc(100dvh - 2 * var(--vd-space-2));
+  overflow: hidden;
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-md);
+  background-color: var(--vd-color-surface);
+}
+
+.vd-dialog__header {
+  display: flex;
+  align-items: center;
+  padding-left: var(--vd-space-4);
+}
+
+.vd-dialog__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--vd-font-mono);
+  font-size: var(--vd-text-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--vd-color-text-muted);
+}
+
+/* Titolo grande e centrato: il margine compensa il pulsante di chiusura */
+.vd-dialog__title--main {
+  margin-left: calc(var(--vd-touch) - var(--vd-space-4));
+  font-size: var(--vd-text-md);
+  text-align: center;
+  color: var(--vd-color-gold-text);
+}
+
+.vd-dialog__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--vd-space-3) var(--vd-space-4);
+}
+
+.vd-dialog__footer {
+  display: flex;
+  justify-content: center;
+  gap: var(--vd-space-2);
+  padding: var(--vd-space-2) var(--vd-space-4) var(--vd-space-3);
+}
+
+/* La pagina dietro non scorre e non si sposta quando sparisce la barra */
+.vd-scroll-locked {
+  overflow: hidden;
+  padding-right: var(--vd-scrollbar, 0);
+}

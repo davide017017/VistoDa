@@ -5,31 +5,6 @@ class VdHeader extends HTMLElement {
     this._user = null;
 
     this.innerHTML = `
-      <style>
-        vd-header .vd-nick-clickable {
-          cursor: pointer;
-          transition: color 0.2s, opacity 0.2s;
-          user-select: none;
-        }
-
-        vd-header .vd-nick-clickable:hover {
-          opacity: 0.75;
-        }
-
-        vd-header .vd-nick-clickable::after {
-          content: '';
-          display: inline-block;
-          width: 5px;
-          height: 5px;
-          border-right: 1px solid #8c7a5b;
-          border-bottom: 1px solid #8c7a5b;
-          transform: rotate(45deg) translateY(-2px);
-          margin-left: 7px;
-          opacity: 0.5;
-          vertical-align: middle;
-        }
-      </style>
-
       <div class="vd-header d-flex align-items-center justify-content-between mb-3"
            style="
              padding:0.5rem;
@@ -56,13 +31,10 @@ class VdHeader extends HTMLElement {
           "
         >
 
-        <!-- CENTER: Nickname cliccabile -->
-        <div class="text-center">
-          <h4 id="nickname"
-              class="vd-nick-clickable"
-              style="color:#8c7a5b; margin:0;">
-          </h4>
-        </div>
+        <!-- CENTER: Nickname, apre il profilo -->
+        <h4 class="m-0">
+          <button type="button" id="nickname" class="vd-header__nick" title="Apri il profilo"></button>
+        </h4>
 
         <!-- RIGHT: Logout -->
         <div>
@@ -97,20 +69,7 @@ class VdHeader extends HTMLElement {
     this._user = user;
 
     const nicknameEl = this.querySelector("#nickname");
-    let badge = "";
-
-    if (user.is_demo) {
-      badge = `
-        <span style="
-          display:inline-block;
-          width:8px; height:8px;
-          margin-left:8px;
-          border-radius:50%;
-          background-color:#8c7a5b;
-          vertical-align:middle;
-        "></span>
-      `;
-    }
+    const badge = user.is_demo ? '<span class="vd-header__demo"></span>' : "";
 
     nicknameEl.innerHTML = `${escapeHtml(user.nickname)}${badge}`;
   }

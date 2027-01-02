@@ -1,0 +1,44 @@
+.vd-profile__nick {
+  display: flex;
+  align-items: center;
+  gap: var(--vd-space-2);
+  padding-left: var(--vd-space-3);
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-md);
+  background-color: var(--vd-color-bg);
+}
+
+.vd-profile__name,
+.vd-profile__input {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--vd-text-md);
+  font-weight: var(--vd-weight-bold);
+  overflow-wrap: anywhere;
+  color: var(--vd-color-gold-soft);
+}
+
+.vd-profile__input {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--vd-color-gold);
+  background: none;
+}
+
+.vd-profile__actions {
+  display: flex;
+  min-height: var(--vd-touch);
+}
+
+.vd-profile__heading {
+  margin: var(--vd-space-4) 0 var(--vd-space-2);
+  padding-top: var(--vd-space-3);
+  border-top: 1px solid var(--vd-color-border);
+  font-size: var(--vd-text-xs);
+  font-weight: 400;
+  line-height: var(--vd-leading-normal);
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--vd-color-text-soft);
+}

@@ -5,6 +5,7 @@ import {
   updateMedia,
   deleteMedia,
 } from "./services/mediaService.js";
+import { closeTopDialog, openDialog, setupDialog } from "../shared/dialog.js";
 import { STATUS_LABELS } from "../shared/labels.js";
 import { showToast } from "../shared/toast.js";
 import { fetchCurrentUser, updateNickname } from "./services/userService.js";
@@ -60,13 +61,21 @@ function applyFilters() {
   mediaList.render(filtered, sort, tmdbRatings);
 }
 
-// ── PWA: prevent back-button returning to splash ──────────
+// Il modulo nuovo/modifica usa ancora Bootstrap
+function closeTopWindow() {
+  if (closeTopDialog()) return;
+  const modal = document.querySelector(".modal.show");
+  if (modal) bootstrap.Modal.getInstance(modal).hide();
+}
+
+// ── "Indietro" chiude la finestra aperta e non torna alla splash ──
 history.pushState(null, "", window.location.href);
 let _backGuard = false;
 window.addEventListener("popstate", () => {
   if (_backGuard) return;
   _backGuard = true;
   history.pushState(null, "", location.href);
+  closeTopWindow();
   setTimeout(() => (_backGuard = false), 100);
 });
 
@@ -205,9 +214,8 @@ function init() {
     }
   });
 
-  const deleteModal = new bootstrap.Modal(
-    document.getElementById("deleteModal"),
-  );
+  const deleteModal = document.getElementById("deleteModal");
+  setupDialog(deleteModal);
   let pendingDeleteId = null;
 
   document.addEventListener("delete-media-request", (e) => {
@@ -216,13 +224,13 @@ function init() {
     const statusLabel = STATUS_LABELS[status] ?? status;
     const parts = [title, type, year, statusLabel].filter(Boolean);
     document.getElementById("deleteModalTitle").textContent = parts.join(" · ");
-    deleteModal.show();
+    openDialog(deleteModal);
   });
 
   document
     .getElementById("deleteConfirmBtn")
     .addEventListener("click", async () => {
-      deleteModal.hide();
+      deleteModal.close();
       try {
         await deleteMedia(pendingDeleteId);
       } catch (err) {

@@ -40,3 +40,22 @@
 .vd-button--icon:hover {
   color: var(--vd-color-text);
 }
+
+.vd-button--neutral {
+  padding-inline: var(--vd-space-5);
+  border-color: var(--vd-color-border);
+  color: var(--vd-color-text-soft);
+  font-size: var(--vd-text-sm);
+}
+
+.vd-button--neutral:hover {
+  border-color: var(--vd-color-text-muted);
+  color: var(--vd-color-text);
+}
+
+.vd-button--danger {
+  padding-inline: var(--vd-space-5);
+  color: var(--vd-color-on-danger);
+  background-color: var(--vd-color-danger);
+  font-size: var(--vd-text-sm);
+}

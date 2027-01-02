@@ -1,0 +1,60 @@
+/* Per ora solo titolo e azioni: il resto della riga arriva col passo 7 */
+.vd-media-row__title {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  font-size: var(--vd-text-sm);
+  font-weight: var(--vd-weight-bold);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--vd-color-gold-light);
+  background: none;
+}
+
+.vd-media-row__title:focus-visible {
+  outline-offset: -2px;
+}
+
+.vd-media-row__action {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vd-radius-sm);
+  font-size: var(--vd-icon-md);
+  color: var(--vd-color-text-muted);
+  background: none;
+  cursor: pointer;
+  transition:
+    color var(--vd-duration-fast) ease,
+    background-color var(--vd-duration-fast) ease;
+}
+
+/* Area di tocco più ampia del disegno */
+.vd-media-row__action::after {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
+}
+
+.vd-media-row__action--danger {
+  color: var(--vd-color-danger);
+}
+
+@media (hover: hover) {
+  .vd-media-row__action:hover {
+    color: var(--vd-color-bg);
+    background-color: var(--vd-color-text-muted);
+  }
+
+  .vd-media-row__action--danger:hover {
+    color: var(--vd-color-on-danger);
+    background-color: var(--vd-color-danger);
+  }
+}

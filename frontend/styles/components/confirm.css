@@ -1,0 +1,36 @@
+/* Richiesta di conferma dentro una finestra */
+.vd-confirm {
+  box-shadow: var(--vd-shadow-danger);
+  text-align: center;
+}
+
+.vd-confirm__body {
+  overflow-y: auto;
+  padding: var(--vd-space-5);
+}
+
+.vd-confirm__icon {
+  font-size: var(--vd-icon-lg);
+  color: var(--vd-color-danger);
+}
+
+.vd-confirm__question {
+  margin: var(--vd-space-4) 0 var(--vd-space-1);
+  font-size: var(--vd-text-md);
+  font-weight: var(--vd-weight-medium);
+  line-height: var(--vd-leading-normal);
+  color: var(--vd-color-gold-light);
+}
+
+.vd-confirm__subject {
+  margin: 0 0 var(--vd-space-5);
+  font-size: var(--vd-text-sm);
+  overflow-wrap: anywhere;
+  color: var(--vd-color-gold-text);
+}
+
+.vd-confirm__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--vd-space-2);
+}

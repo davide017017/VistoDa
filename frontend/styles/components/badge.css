@@ -1,0 +1,11 @@
+.vd-badge {
+  flex-shrink: 0;
+  padding: 0 var(--vd-space-2);
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-pill);
+  font-size: var(--vd-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vd-color-text-muted);
+  background-color: var(--vd-color-surface);
+}

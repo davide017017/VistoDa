@@ -210,13 +210,13 @@ class VdMediaModal extends HTMLElement {
         #mediaModal .btn-close { filter: invert(0.5); width: 0.7em; height: 0.7em; }
       </style>
 
-      <div class="modal fade" id="mediaModal" tabindex="-1">
+      <div class="modal fade" id="mediaModal" tabindex="-1" aria-labelledby="mediaModalTitle">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content">
 
             <div class="modal-header border-0 justify-content-center position-relative">
               <h5 id="mediaModalTitle" class="modal-title"></h5>
-              <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal"></button>
+              <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Chiudi"></button>
             </div>
 
             <div class="modal-body">

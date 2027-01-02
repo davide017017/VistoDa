@@ -1,0 +1,54 @@
+.vd-stats__heading {
+  margin: 0 0 var(--vd-space-1);
+  font-size: var(--vd-text-xs);
+  font-weight: 400;
+  line-height: var(--vd-leading-normal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vd-color-text-muted);
+}
+
+.vd-stats__rows {
+  display: grid;
+  gap: var(--vd-space-1);
+  margin: 0 0 var(--vd-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.vd-stats__row {
+  display: grid;
+  grid-template-columns: 1rem 6.25rem 1fr 2rem;
+  align-items: center;
+  gap: var(--vd-space-2);
+  font-size: var(--vd-text-xs);
+  color: var(--vd-color-text-muted);
+}
+
+.vd-stats__label {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* --vd-stats-share: quota sul totale, impostata dal componente */
+.vd-stats__bar {
+  height: 3px;
+  border-radius: var(--vd-radius-pill);
+  background: linear-gradient(var(--vd-color-gold), var(--vd-color-gold))
+    no-repeat left / var(--vd-stats-share) 100% var(--vd-color-surface-input);
+}
+
+.vd-stats__value {
+  font-family: var(--vd-font-mono);
+  font-weight: var(--vd-weight-bold);
+  text-align: right;
+  color: var(--vd-color-gold-text);
+}
+
+.vd-stats__row--total {
+  color: var(--vd-color-text-soft);
+}
+
+.vd-stats__row--total .vd-stats__value {
+  font-size: var(--vd-text-sm);
+}

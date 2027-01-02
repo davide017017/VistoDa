@@ -1,0 +1,21 @@
+.vd-spinner {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  border: 2px solid var(--vd-color-gold);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: vd-spinner 0.75s linear infinite;
+}
+
+@keyframes vd-spinner {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-spinner {
+    animation: none;
+  }
+}

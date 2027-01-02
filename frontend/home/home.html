@@ -16,8 +16,18 @@
     />
     <link rel="stylesheet" href="../styles/base/tokens.css" />
     <link rel="stylesheet" href="../styles/base/focus.css" />
+    <link rel="stylesheet" href="../styles/components/badge.css" />
     <link rel="stylesheet" href="../styles/components/button.css" />
+    <link rel="stylesheet" href="../styles/components/confirm.css" />
+    <link rel="stylesheet" href="../styles/components/dialog.css" />
+    <link rel="stylesheet" href="../styles/components/header.css" />
     <link rel="stylesheet" href="../styles/components/icon.css" />
+    <link rel="stylesheet" href="../styles/components/media-info.css" />
+    <link rel="stylesheet" href="../styles/components/media-row.css" />
+    <link rel="stylesheet" href="../styles/components/profile.css" />
+    <link rel="stylesheet" href="../styles/components/spinner.css" />
+    <link rel="stylesheet" href="../styles/components/stats.css" />
+    <link rel="stylesheet" href="../styles/components/tmdb-report.css" />
     <link rel="stylesheet" href="../styles/components/toast.css" />
 
     <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico" />
@@ -173,52 +183,40 @@
       <vd-info-modal></vd-info-modal>
     </div>
 
-    <div class="modal fade" id="deleteModal" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div
-          class="modal-content border-0"
-          style="
-            background-color: #1a1a1a;
-            box-shadow: 0 4px 20px rgba(220, 53, 69, 0.2);
-          "
-        >
-          <div class="modal-body text-center p-4">
-            <svg
-              class="vd-icon"
-              aria-hidden="true"
-              style="font-size: 2rem; color: #dc3545"
+    <dialog
+      class="vd-dialog vd-dialog--wide"
+      id="deleteModal"
+      aria-labelledby="deleteModalQuestion"
+      aria-describedby="deleteModalTitle"
+    >
+      <div class="vd-dialog__panel vd-confirm">
+        <div class="vd-confirm__body">
+          <svg class="vd-icon vd-confirm__icon" aria-hidden="true">
+            <use href="../assets/icons/icons.svg#trash3"></use>
+          </svg>
+          <h2 class="vd-confirm__question" id="deleteModalQuestion">
+            Vuoi eliminare questo elemento?
+          </h2>
+          <p class="vd-confirm__subject" id="deleteModalTitle"></p>
+          <div class="vd-confirm__actions">
+            <button
+              type="button"
+              class="vd-button vd-button--neutral"
+              data-dialog-close
             >
-              <use href="../assets/icons/icons.svg#trash3"></use>
-            </svg>
-            <p class="mt-3 mb-1 fw-medium" style="color: #e6d5b8">
-              Vuoi eliminare questo elemento?
-            </p>
-            <p
-              id="deleteModalTitle"
-              class="mb-4"
-              style="color: #8c7a5b; font-size: 0.9rem"
-            ></p>
-            <div class="d-flex gap-2 justify-content-center">
-              <button
-                type="button"
-                class="btn btn-outline-secondary px-4"
-                data-bs-dismiss="modal"
-              >
-                Annulla
-              </button>
-              <button
-                type="button"
-                id="deleteConfirmBtn"
-                class="btn px-4"
-                style="background-color: #dc3545; color: white"
-              >
-                Elimina
-              </button>
-            </div>
+              Annulla
+            </button>
+            <button
+              type="button"
+              class="vd-button vd-button--danger"
+              id="deleteConfirmBtn"
+            >
+              Elimina
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 

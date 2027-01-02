@@ -1,23 +1,33 @@
 # Stili di VistoDa
 
-CSS puro: nessun framework e nessuna compilazione. Il login usa solo questi file;
-splash e home usano ancora Bootstrap e verranno migrate un pezzo alla volta.
+CSS puro: nessun framework e nessuna compilazione. Splash e login usano solo questi
+file; la home usa ancora Bootstrap e viene migrata un pezzo alla volta.
 
 ## Struttura
 
 | Cartella      | Contenuto                                                                   |
 | ------------- | --------------------------------------------------------------------------- |
-| `base/`       | `tokens.css` (variabili), `reset.css`, `typography.css`                     |
+| `base/`       | `tokens.css` (variabili), `reset.css`, `typography.css`, `focus.css`        |
 | `components/` | Un file per componente riutilizzabile                                       |
 | `pages/`      | Un file per pagina: solo disposizione e spazi, non l'aspetto dei componenti |
 
-Le icone sono simboli SVG in `assets/icons/icons.svg`:
+Finché c'è Bootstrap, la home non carica `reset.css` e `typography.css`.
+
+## Icone, notifica e finestre
+
+Le icone sono simboli SVG in `assets/icons/icons.svg`. In JavaScript: `icon("eye")`,
+da `shared/icon.js`. In HTML:
 
 ```html
 <svg class="vd-icon" aria-hidden="true">
   <use href="../assets/icons/icons.svg#eye"></use>
 </svg>
 ```
+
+- **Notifica:** `showToast(testo, { error, sticky })` da `shared/toast.js`. Con `sticky`
+  resta finché non la si chiude.
+- **Finestre:** un `<dialog class="vd-dialog">` con `setupDialog`, `openDialog` e
+  `dialog.close()`, da `shared/dialog.js`. I pulsanti con `data-dialog-close` la chiudono.
 
 ## Regole
 
@@ -26,7 +36,7 @@ Le icone sono simboli SVG in `assets/icons/icons.svg`:
   `tokens.css`. Altrove si usa `var(--vd-…)`.
 - **Dimensione:** un file, una responsabilità, indicativamente sotto le 150 righe.
 - **Ordine nell'`<head>`:** base, componenti, pagina. Solo i file usati, senza `@import`.
-- **Evitare:** `!important`, `style="…"`, selettori per id e, finché c'è Bootstrap,
+- **Evitare:** `!important`, `style="…"` (salvo passare una variabile calcolata), selettori per id e, finché c'è Bootstrap,
   `@layer` (gli stili di Bootstrap, fuori dai layer, vincerebbero sui nostri).
 - **Schermi:** prima il telefono, poi `@media (min-width: 48rem)`.
 - **Accessibilità:** testo almeno 4,5:1, aree di tocco di `--vd-touch` (44 px), focus

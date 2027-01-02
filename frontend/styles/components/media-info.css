@@ -1,0 +1,63 @@
+/* Scheda TMDB: locandina e testo, oppure un messaggio di stato */
+.vd-media-info {
+  display: flex;
+  gap: var(--vd-space-4);
+}
+
+.vd-media-info__poster {
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  min-height: 8.25rem;
+  border: 1px solid var(--vd-color-border);
+  border-radius: var(--vd-radius-sm);
+  object-fit: cover;
+  color: var(--vd-color-text-muted);
+  background-color: var(--vd-color-bg);
+}
+
+.vd-media-info__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.vd-media-info__title {
+  margin: 0 0 var(--vd-space-1);
+  font-size: var(--vd-text-md);
+  font-weight: var(--vd-weight-bold);
+  line-height: var(--vd-leading-tight);
+  color: var(--vd-color-gold-light);
+}
+
+.vd-media-info__meta {
+  margin: 0 0 var(--vd-space-2);
+  font-family: var(--vd-font-mono);
+  font-size: var(--vd-text-xs);
+  color: var(--vd-color-gold-text);
+}
+
+.vd-media-info__overview {
+  margin: 0;
+  font-size: var(--vd-text-sm);
+  line-height: var(--vd-leading-normal);
+  color: var(--vd-color-text-soft);
+}
+
+.vd-media-info__status {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--vd-space-3);
+  min-height: 7.5rem;
+  font-size: var(--vd-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vd-color-text-muted);
+}
+
+.vd-media-info__status .vd-icon,
+.vd-media-info__status .vd-spinner {
+  font-size: var(--vd-icon-md);
+}
